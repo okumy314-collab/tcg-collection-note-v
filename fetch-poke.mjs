@@ -357,10 +357,6 @@ for (const [setId, rows] of Object.entries(verifiedManualCardLists)) {
       'https://www.pokemimi.com/box/MF/'
     ];
   }
-  set.cardListSources = [
-    'https://pokecarise.com/category/item/series-m/mp1/',
-    'https://pokemimi.com/box/MP1/'
-  ];
 }
 const emptySets = sets.filter(s => s.c.length === 0 && Number(s.t) > 0);
 const recentSetIds = new Set(['M1L','M1S','M2','M2a','M3','M4','M5','M6','M6a','MF','MP1','MBD','MBG','MA','MC','SV10','SV11B','SV11W','SV9','SV9a']);
