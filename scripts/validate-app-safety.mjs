@@ -17,7 +17,13 @@ const checks = [
   ['candidate image provenance is not marked as confirmed', html.includes("current.imageStatus=candidate?'candidate_unverified':'url_saved'")],
   ['user-confirmed images survive official reconciliation', html.includes("String(r.imageVerificationStatus||'').startsWith('user_confirmed')") && html.includes("String(saved.imageVerificationStatus||'').startsWith('user_confirmed')")],
   ['shop price updater has one three-argument implementation', (html.match(/function upd\(id,i,p\)/g)||[]).length===1 && !html.includes('function upd(id,p)')],
-  ['candidate image status is visible in master', html.includes("String(r.imageVerificationStatus||'').startsWith('candidate_unverified')")]
+  ['candidate image status is visible in master', html.includes("String(r.imageVerificationStatus||'').startsWith('candidate_unverified')")],
+  ['Pokémon images retry Japanese TCGdex mirror', html.includes('tcgjournal.de/kartenbilder/ja/') && html.includes('tcgjournal.de/kartenbilder/tpc/') && html.includes('assets.tcgdex.net/ja/') ],
+  ['Pokémon image retry is wired to search result thumbnails', html.includes('function renderPKR(rows)') && html.includes('data-game="poke"') && html.includes('onerror="cardImageError(this)"')],
+  ['image retry deduplicates previously failed URLs', html.includes("(el.dataset.tried||'').split('|').includes(u)")],
+  ['image retry hides unavailable images instead of leaving broken thumbnails', html.includes("ph.textContent='画像なし'") && html.includes("el.replaceWith(ph)")],
+  ['collection remains in localStorage while card master uses IndexedDB', html.includes("localStorage.getItem(K)") && html.includes("localStorage.setItem(K,JSON.stringify(S))") && html.includes("indexedDB.open(MASTER_DB_NAME,1)")],
+  ['collection and card master backup restore uses a single versioned format', html.includes("format:'tcg-collection-note-backup',version:1") && html.includes('appState:{cards:S.cards,hist:S.hist},cardMaster:master')]
 ];
 let failed = 0;
 for (const [name, ok] of checks) { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (!ok) failed++; }
