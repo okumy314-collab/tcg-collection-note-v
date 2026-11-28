@@ -92,6 +92,9 @@ jobs:
       - name: Regenerate Pokémon data and verify persistent M6a image mapping
         run: node fetch-poke.mjs
 
+      - name: Verify recent Pokémon card image fallback URLs
+        run: node scripts/validate-pokemon-image-fallback.mjs
+
       - name: Validate full card identity and parallel image mapping
         run: node scripts/validate-op-identities.mjs
 
