@@ -35,6 +35,10 @@ for (const id of targetIds) {
     checks.push({ setId: id, cardId: String(card[0]), name: card[1], urls });
   }
 }
+checks.push({
+  setId: 'MC', cardId: 'WAT', name: '基本水エネルギー',
+  urls: ['https://jdnljledkrwsbnttazxv.supabase.co/storage/v1/object/public/tcgnews-media/cards/ja/mc/wat-l.webp']
+});
 console.log('Recent set image fallback checks:', checks.length);
 console.log('Recent product card-list pending (metadata only):', pending.join(', ') || 'none');
 
