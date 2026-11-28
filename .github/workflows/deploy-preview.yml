@@ -8,6 +8,9 @@ on:
       - "index.html"
       - "data/**"
       - "image-tests/**"
+      - "scripts/**"
+      - "fetch-poke.mjs"
+      - "README.md"
       - ".github/workflows/deploy-preview.yml"
   workflow_dispatch:
 
