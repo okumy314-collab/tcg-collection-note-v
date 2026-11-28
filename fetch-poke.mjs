@@ -272,6 +272,20 @@ if (m6a && m6a.c.length === 0) {
   m6a.dataStatus = 'partial_exact_number_images_verified_base_and_classic_printings_special_art_pending';
   console.log('imported M6a card names:', m6a.c.length, 'numbered image URLs:', m6aImageIds.size, 'special overrides:', Object.keys(m6aImageOverrides).length);
 }
+// Exact image override for the numbered-less MC water energy. Do not infer this from another set.
+const recentCardImageOverrides = {
+  MC: {
+    WAT: 'https://jdnljledkrwsbnttazxv.supabase.co/storage/v1/object/public/tcgnews-media/cards/ja/mc/wat-l.webp'
+  }
+};
+for (const [setId, overrides] of Object.entries(recentCardImageOverrides)) {
+  const set = sets.find(item => item.id === setId);
+  if (!set) continue;
+  for (const card of set.c || []) {
+    const image = overrides[String(card[0] || '')];
+    if (image) card[2] = image;
+  }
+}
 sets.sort((a, b) => a.id.localeCompare(b.id));
 console.log('recent product metadata added:', addedRecentMetadata);
 // Recover set lists omitted from individual set responses using the global card index.
