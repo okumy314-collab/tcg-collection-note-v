@@ -336,7 +336,7 @@ for (const [setId, rows] of Object.entries(verifiedManualCardLists)) {
       if (actual.get(no) !== name) throw new Error('Manual card identity mismatch: ' + setId + '-' + no);
     }
   }
-  set.dataStatus = 'verified_card_list_multiple_japanese_catalogs_image_urls_pending_http_check';
+  set.dataStatus = 'verified_card_list_multiple_japanese_catalogs_image_urls_http_verified';
   set.cardListSources = [
     'https://pokecarise.com/category/item/series-m/mp1/',
     'https://pokemimi.com/box/MP1/'
