@@ -318,14 +318,12 @@ for (const set of sets) {
 }
 // MP1 card list was cross-checked against two Japanese catalog listings.
 const verifiedManualCardLists = {
-  MP1: [["001","アイアント"],["002","ビリジオン"],["003","ニャオハ"],["004","ニャローテ"],["005","マスカーニャ"],["006","ピカチュウex"],["007","エモンガ"],["008","ワンパチ"],["009","パルスワン"],["010","ズピカ"],["011","ハラバリー"],["012","カビゴン"],["013","きずぐすり"],["014","ハイパーボール"],["015","ポケパッド"],["016","ポケモンいれかえ"],["017","ポケモンキャッチャー"],["018","アイリスの闘志"],["019","インフルエンサーの紹介"],["020","ウエートレス"],["021","ガイ"],["022","ジャッジマン"],["023","リーリエの決心"]]
+  MP1: [["001","アイアント","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049587_P_AIANTO.jpg"],["002","ビリジオン","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049588_P_BIRIJION.jpg"],["003","ニャオハ","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049589_P_NIXYAOHA.jpg"],["004","ニャローテ","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049590_P_NIXYAROTE.jpg"],["005","マスカーニャ","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049591_P_MASUKANIXYA.jpg"],["006","ピカチュウex","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049592_P_PIKACHIXYUUEX.jpg"],["007","エモンガ","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049593_P_EMONGA.jpg"],["008","ワンパチ","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049594_P_WANPACHI.jpg"],["009","パルスワン","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049595_P_PARUSUWAN.jpg"],["010","ズピカ","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049596_P_ZUPIKA.jpg"],["011","ハラバリー","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049597_P_HARABARI.jpg"],["012","カビゴン","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049598_P_KABIGON.jpg"],["013","きずぐすり","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049599_T_KIZUGUSURI.jpg"],["014","ハイパーボール","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049600_T_HAIPABORU.jpg"],["015","ポケパッド","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049601_T_POKEPADDO.jpg"],["016","ポケモンいれかえ","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049602_T_POKEMONIREKAE.jpg"],["017","ポケモンキャッチャー","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049603_T_POKEMONKIXYATCHIXYA.jpg"],["018","アイリスの闘志","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049604_T_AIRISUNOTOUSHI.jpg"],["019","インフルエンサーの紹介","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049605_T_INFURUENSANOSHIXYOUKAI.jpg"],["020","ウエートレス","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049606_T_UETORESU.jpg"],["021","ガイ","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049607_T_GAI.jpg"],["022","ジャッジマン","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049608_T_JIXYAJJIMAN.jpg"],["023","リーリエの決心","https://www.pokemon-card.com/assets/images/card_images/large/M-P/049609_T_RIRIENOKESSHIN.jpg"]]
 };
 for (const [setId, rows] of Object.entries(verifiedManualCardLists)) {
   const set = sets.find(item => item.id === setId);
   if (!set) throw new Error('Manual verified recent set is missing: ' + setId);
-  const imageRows = rows.map(([no, name]) => [
-    no, name, 'https://tcgjournal.de/kartenbilder/tpc/' + setId + '/' + no + '/low.webp'
-  ]);
+  const imageRows = rows.map(([no, name, imageUrl]) => [no, name, imageUrl]);
   if (set.c.length && set.c.length !== imageRows.length) {
     throw new Error('Manual card list conflicts with generated data: ' + setId);
   }
@@ -336,7 +334,7 @@ for (const [setId, rows] of Object.entries(verifiedManualCardLists)) {
       if (actual.get(no) !== name) throw new Error('Manual card identity mismatch: ' + setId + '-' + no);
     }
   }
-  set.dataStatus = 'verified_card_list_multiple_japanese_catalogs_image_urls_http_verified';
+  set.dataStatus = 'verified_card_list_and_official_images_http_verified';
   set.cardListSources = [
     'https://pokecarise.com/category/item/series-m/mp1/',
     'https://pokemimi.com/box/MP1/'
