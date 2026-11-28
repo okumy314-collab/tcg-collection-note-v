@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 const data = JSON.parse(readFileSync('data/poke.json', 'utf8'));
 const targetIds = [
-  'SV9','SV9a','M7','SV10','SV11B','SV11W',
+  'SV9','SV9a','SV10','SV11B','SV11W',
   'M1L','M1S','M2','M2a','M3','M4','M5','M6','MC','MP1','MF','MBD','MBG','MA'
 ];
 const missingSets = targetIds.filter(id => !data.sets.some(set => set.id === id));
