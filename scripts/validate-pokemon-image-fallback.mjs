@@ -49,7 +49,7 @@ for (const [index, [no, name]] of expectedMp1.entries()) {
     throw new Error('MP1 card identity/order mismatch at ' + no);
   }
   const officialImage = mp1.c[index][2];
-  if (!/^https:\/\/www\\.pokemon-card\\.com\/assets\/images\/card_images\/large\/M-P\/049\d{3}_[PT]_[A-Z0-9]+\\.jpg$/.test(officialImage)) {
+  if (!/^https:\/\/www\.pokemon-card\.com\/assets\/images\/card_images\/large\/M-P\/049\d{3}_[PT]_[A-Z0-9]+\\.jpg$/.test(officialImage)) {
     throw new Error('MP1 official card image URL is malformed: ' + no);
   }
   checks.push({ setId: 'MP1', cardId: no, name, urls: [officialImage] });
