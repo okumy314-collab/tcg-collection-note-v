@@ -316,6 +316,32 @@ for (const set of sets) {
   fallbackFilled++;
   console.log('recovered from global card index:', set.id, set.c.length);
 }
+// MP1 card list was cross-checked against two Japanese catalog listings.
+const verifiedManualCardLists = {
+  MP1: [["001","アイアント"],["002","ビリジオン"],["003","ニャオハ"],["004","ニャローテ"],["005","マスカーニャ"],["006","ピカチュウex"],["007","エモンガ"],["008","ワンパチ"],["009","パルスワン"],["010","ズピカ"],["011","ハラバリー"],["012","カビゴン"],["013","きずぐすり"],["014","ハイパーボール"],["015","ポケパッド"],["016","ポケモンいれかえ"],["017","ポケモンキャッチャー"],["018","アイリスの闘志"],["019","インフルエンサーの紹介"],["020","ウエートレス"],["021","ガイ"],["022","ジャッジマン"],["023","リーリエの決心"]]
+};
+for (const [setId, rows] of Object.entries(verifiedManualCardLists)) {
+  const set = sets.find(item => item.id === setId);
+  if (!set) throw new Error('Manual verified recent set is missing: ' + setId);
+  const imageRows = rows.map(([no, name]) => [
+    no, name, 'https://tcgjournal.de/kartenbilder/tpc/' + setId + '/' + no + '/low.webp'
+  ]);
+  if (set.c.length && set.c.length !== imageRows.length) {
+    throw new Error('Manual card list conflicts with generated data: ' + setId);
+  }
+  if (!set.c.length) set.c = imageRows;
+  else {
+    const actual = new Map(set.c.map(card => [String(card[0]), String(card[1])]));
+    for (const [no, name] of rows) {
+      if (actual.get(no) !== name) throw new Error('Manual card identity mismatch: ' + setId + '-' + no);
+    }
+  }
+  set.dataStatus = 'verified_card_list_multiple_japanese_catalogs_image_urls_pending_http_check';
+  set.cardListSources = [
+    'https://pokecarise.com/category/item/series-m/mp1/',
+    'https://pokemimi.com/box/MP1/'
+  ];
+}
 const emptySets = sets.filter(s => s.c.length === 0 && Number(s.t) > 0);
 const recentSetIds = new Set(['M1L','M1S','M2','M2a','M3','M4','M5','M6','M6a','MF','MP1','MBD','MBG','MA','MC','SV10','SV11B','SV11W','SV9','SV9a']);
 const recentSets = sets.filter(s => recentSetIds.has(s.id));
