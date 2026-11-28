@@ -8,22 +8,32 @@ const samples = [
     .map(id => [`M6a ${id}/103 exact card artwork`, `https://abhrgewzglubansbyitm.supabase.co/storage/v1/object/public/pokeca-card-images/M6a-${id}.webp`])
 ];
 
-let failed = 0;
-for (const [card, url] of samples) {
-  try {
-    const response = await fetch(url, {
-      headers: { 'User-Agent': 'Mozilla/5.0 TCG-Collection-Note image validator' },
-      redirect: 'follow'
-    });
-    const type = (response.headers.get('content-type') || '').toLowerCase();
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const ok = response.ok && type.startsWith('image/') && bytes.length > 1000;
-    console.log(JSON.stringify({ card, status: response.status, type, bytes: bytes.length, ok }));
-    if (!ok) failed++;
-  } catch (error) {
-    console.error(JSON.stringify({ card, ok: false, error: error.message }));
-    failed++;
+const results = new Array(samples.length);
+let next = 0;
+async function worker() {
+  while (true) {
+    const index = next++;
+    if (index >= samples.length) return;
+    const [card, url] = samples[index];
+    try {
+      const response = await fetch(url, {
+        headers: { 'User-Agent': 'Mozilla/5.0 TCG-Collection-Note image validator' },
+        redirect: 'follow',
+        signal: AbortSignal.timeout(20000)
+      });
+      const type = (response.headers.get('content-type') || '').toLowerCase();
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      const ok = response.ok && type.startsWith('image/') && bytes.length > 1000;
+      results[index] = { card, status: response.status, type, bytes: bytes.length, ok };
+    } catch (error) {
+      results[index] = { card, ok: false, error: error.message };
+    }
   }
 }
-if (failed) throw new Error(failed + ' M6a image override(s) failed response validation');
-console.log('M6a image sources validated:', samples.length, '(including 29 exact card artwork URLs)');
+await Promise.all(Array.from({length:5}, () => worker()));
+for (const result of results) {
+  console.log(JSON.stringify(result));
+}
+const failed = results.filter(result => !result?.ok);
+if (failed.length) throw new Error(failed.length + ' M6a image source(s) failed response validation');
+console.log('M6a image sources validated:', results.length, '(including 29 exact card artwork URLs)');
