@@ -254,6 +254,14 @@ if (m6a && Array.isArray(m6a.c)) {
   }
   const incomplete = m6a.c.filter(card => !card[2]).map(card => String(card[0]));
   if (incomplete.length) throw new Error('M6a exact image map is incomplete: ' + incomplete.join(', '));
+  const canonicalIds = [
+    ...Array.from({length:165}, (_,i)=>String(i+1).padStart(3,'0')),
+    'B','G','R','GRA','FIR','WAT','LIG','PSY','FIG','DAR','MET'
+  ];
+  const byId = new Map(m6a.c.map(card => [String(card[0]), card]));
+  const absent = canonicalIds.filter(id => !byId.has(id));
+  if (absent.length) throw new Error('M6a canonical special IDs missing after refresh: ' + absent.join(', '));
+  m6a.c = canonicalIds.map(id => byId.get(id));
 }
 if (m6a && m6a.c.length === 0) {
   m6a.c = m6aCardNames.map((name, i) => {
