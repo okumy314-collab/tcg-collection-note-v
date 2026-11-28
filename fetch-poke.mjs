@@ -326,7 +326,7 @@ const verifiedManualCardLists = {
 for (const [setId, rows] of Object.entries(verifiedManualCardLists)) {
   const set = sets.find(item => item.id === setId);
   if (!set) throw new Error('Manual verified recent set is missing: ' + setId);
-  const imageRows = rows.map(([no, name, imageUrl]) => [no, name, imageUrl]);
+  const imageRows = rows.map(([no, name, imageUrl, rarity]) => rarity ? [no, name, imageUrl, rarity] : [no, name, imageUrl]);
   if (set.c.length && set.c.length !== imageRows.length) {
     throw new Error('Manual card list conflicts with generated data: ' + setId);
   }
