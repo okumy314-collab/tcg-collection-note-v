@@ -24,10 +24,15 @@ for (const id of targetIds) {
   for (const card of picks) {
     if (card[2]) continue; // Explicit image sources are checked by the dedicated source audit.
     if (!set.r || !card[0]) throw new Error('Missing TCGdex path components: ' + id + '/' + card[0]);
-    const url = 'https://assets.tcgdex.net/ja/' +
-      encodeURIComponent(set.r) + '/' + encodeURIComponent(set.id) + '/' +
-      encodeURIComponent(String(card[0])) + '/low.webp';
-    checks.push({ setId: id, cardId: String(card[0]), name: card[1], url });
+    const series = encodeURIComponent(set.r);
+    const setCode = encodeURIComponent(set.id);
+    const cardCode = encodeURIComponent(String(card[0]));
+    const urls = [
+      'https://tcgjournal.de/kartenbilder/ja/' + series + '/' + setCode + '/' + cardCode + '/low.webp',
+      'https://tcgjournal.de/kartenbilder/tpc/' + setCode + '/' + cardCode + '/low.webp',
+      'https://assets.tcgdex.net/ja/' + series + '/' + setCode + '/' + cardCode + '/low.webp'
+    ];
+    checks.push({ setId: id, cardId: String(card[0]), name: card[1], urls });
   }
 }
 console.log('Recent set image fallback checks:', checks.length);
@@ -40,19 +45,27 @@ async function worker() {
     const index = next++;
     if (index >= checks.length) return;
     const item = checks[index];
-    try {
-      const response = await fetch(item.url, {
-        headers: { 'User-Agent': 'Mozilla/5.0 TCG Collection Note image validator' },
-        redirect: 'follow',
-        signal: AbortSignal.timeout(20000)
-      });
-      const type = (response.headers.get('content-type') || '').toLowerCase();
-      const bytes = new Uint8Array(await response.arrayBuffer());
-      results[index] = { ...item, status: response.status, type, bytes: bytes.length,
-        ok: response.ok && type.startsWith('image/') && bytes.length > 1000 };
-    } catch (error) {
-      results[index] = { ...item, ok: false, error: error.message };
+    const attempts = [];
+    for (const url of item.urls) {
+      try {
+        const response = await fetch(url, {
+          headers: { 'User-Agent': 'Mozilla/5.0 TCG Collection Note image validator' },
+          redirect: 'follow',
+          signal: AbortSignal.timeout(20000)
+        });
+        const type = (response.headers.get('content-type') || '').toLowerCase();
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        const ok = response.ok && type.startsWith('image/') && bytes.length > 1000;
+        attempts.push({ url, status: response.status, type, bytes: bytes.length, ok });
+        if (ok) {
+          results[index] = { setId: item.setId, cardId: item.cardId, name: item.name, source: url, ok: true };
+          break;
+        }
+      } catch (error) {
+        attempts.push({ url, ok: false, error: error.message });
+      }
     }
+    if (!results[index]) results[index] = { setId: item.setId, cardId: item.cardId, name: item.name, attempts, ok: false };
   }
 }
 await Promise.all(Array.from({ length: 8 }, () => worker()));
