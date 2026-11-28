@@ -327,14 +327,22 @@ for (const [setId, rows] of Object.entries(verifiedManualCardLists)) {
   if (set.c.length && set.c.length !== imageRows.length) {
     throw new Error('Manual card list conflicts with generated data: ' + setId);
   }
-  if (!set.c.length) set.c = imageRows;
-  else {
+  if (set.c.length) {
     const actual = new Map(set.c.map(card => [String(card[0]), String(card[1])]));
     for (const [no, name] of rows) {
       if (actual.get(no) !== name) throw new Error('Manual card identity mismatch: ' + setId + '-' + no);
     }
   }
+  // Official image URLs take precedence over generated fallback URLs.
+  set.c = imageRows;
   set.dataStatus = 'verified_card_list_and_official_images_http_verified';
+  set.cardImageSource = 'official_pokemon_card_database';
+  set.cardListSources = [
+    'https://www.pokemon-card.com/card-search/details.php/card/49587',
+    'https://www.pokemon-card.com/card-search/details.php/card/49588',
+    'https://pokecarise.com/category/item/series-m/mp1/',
+    'https://pokemimi.com/box/MP1/'
+  ];
   set.cardListSources = [
     'https://pokecarise.com/category/item/series-m/mp1/',
     'https://pokemimi.com/box/MP1/'
