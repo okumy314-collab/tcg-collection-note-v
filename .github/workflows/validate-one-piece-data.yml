@@ -12,7 +12,7 @@ on:
       - "data/**"
   pull_request:
     paths:
-      - "scripts/fetch-op.mjs"
+      - "scripts/**"
       - "fetch-poke.mjs"
       - ".github/workflows/update-data.yml"
       - ".github/workflows/validate-one-piece-data.yml"
