@@ -16,7 +16,6 @@ async function get(path, tries = 4) {
 }
 const [list, allCards] = await Promise.all([get('/sets'), get('/cards')]);
 console.log('sets:', list.length, 'global Japanese cards:', allCards.length);
-console.log('TCGdex M1L sample:', JSON.stringify(allCards.find(card => String(card.id || '').toUpperCase() === 'M1L-001') || allCards.find(card => String(card.id || '').toUpperCase().startsWith('M1L-')) || null));
 
 const sets = [];
 const failedSets = [];
