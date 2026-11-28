@@ -12,13 +12,20 @@ if (JSON.stringify(actualIds) !== JSON.stringify(expectedIds)) {
   throw new Error('M6a IDs are not in canonical order: ' + JSON.stringify(actualIds.slice(-12)));
 }
 const missing = set.c.filter(c => !c[2]).map(c => c[0]);
-const expectedMissing = [...Array.from({length:24},(_,i)=>String(i+105).padStart(3,'0')),...Array.from({length:5},(_,i)=>String(i+130).padStart(3,'0'))];
-if (JSON.stringify(missing) !== JSON.stringify(expectedMissing)) {
-  throw new Error('Unexpected M6a missing image IDs: ' + JSON.stringify(missing));
+if (missing.length) {
+  throw new Error('M6a image URLs are incomplete: ' + JSON.stringify(missing));
+}
+const individuallyMatchedIds = [...Array.from({length:24},(_,i)=>String(i+105)),...Array.from({length:5},(_,i)=>String(i+130))];
+const imageBase = 'https://abhrgewzglubansbyitm.supabase.co/storage/v1/object/public/pokeca-card-images/M6a-';
+for (const id of individuallyMatchedIds) {
+  const row = set.c.find(card => String(card[0]) === id);
+  if (!row || row[2] !== imageBase + id + '.webp') {
+    throw new Error('M6a exact card-image mapping mismatch: ' + id);
+  }
 }
 console.log('PASS M6a 176 canonical card IDs');
-console.log('PASS M6a ' + (176-missing.length) + '/176 explicit image URLs');
-console.log('PENDING_SPECIAL_ART_AND_ENERGY_IMAGES ' + JSON.stringify(missing));
+console.log('PASS M6a 176/176 explicit image URLs');
+console.log('PASS M6a 29 individually matched special-art image mappings');
 const officialEnergyImages = {
   GRA: 'https://www.pokemon-card.com/assets/images/card_images/large/M6a/050745_E_KIHONKUSAENERUGI.jpg',
   FIR: 'https://www.pokemon-card.com/assets/images/card_images/large/M6a/050746_E_KIHONHONOOENERUGI.jpg',
