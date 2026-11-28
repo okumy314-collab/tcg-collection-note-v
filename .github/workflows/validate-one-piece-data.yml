@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/japanese-one-piece-card-data
+      - rebuild-card-pipeline-2026-11-03
     paths:
       - "scripts/**"
       - "fetch-poke.mjs"
