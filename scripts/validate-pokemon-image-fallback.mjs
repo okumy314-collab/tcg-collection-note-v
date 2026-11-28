@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 const data = JSON.parse(readFileSync('data/poke.json', 'utf8'));
 const targetIds = [
   'SV9','SV9a','SV10','SV11B','SV11W',
-  'M1L','M1S','M2','M2a','M3','M4','M5','M6','MC'
+  'M1L','M1S','M2','M2a','M3','M4','M5','M6','MC','MP1','MF','MBD','MBG','MA'
 ];
 const missingSets = targetIds.filter(id => !data.sets.some(set => set.id === id));
 if (missingSets.length) throw new Error('Recent Pokémon sets missing from master: ' + missingSets.join(', '));
@@ -39,6 +39,19 @@ checks.push({
   setId: 'MC', cardId: 'WAT', name: '基本水エネルギー',
   urls: ['https://jdnljledkrwsbnttazxv.supabase.co/storage/v1/object/public/tcgnews-media/cards/ja/mc/wat-l.webp']
 });
+const mp1 = data.sets.find(set => set.id === 'MP1');
+const expectedMp1 = [["001","アイアント"],["002","ビリジオン"],["003","ニャオハ"],["004","ニャローテ"],["005","マスカーニャ"],["006","ピカチュウex"],["007","エモンガ"],["008","ワンパチ"],["009","パルスワン"],["010","ズピカ"],["011","ハラバリー"],["012","カビゴン"],["013","きずぐすり"],["014","ハイパーボール"],["015","ポケパッド"],["016","ポケモンいれかえ"],["017","ポケモンキャッチャー"],["018","アイリスの闘志"],["019","インフルエンサーの紹介"],["020","ウエートレス"],["021","ガイ"],["022","ジャッジマン"],["023","リーリエの決心"]];
+if (!mp1 || mp1.c.length !== expectedMp1.length) throw new Error('MP1 verified card list must contain exactly 23 records');
+for (const [index, [no, name]] of expectedMp1.entries()) {
+  const card = mp1.c[index];
+  if (!card || String(card[0]) !== no || String(card[1]) !== name) {
+    throw new Error('MP1 card identity/order mismatch at ' + no);
+  }
+  checks.push({
+    setId: 'MP1', cardId: no, name,
+    urls: ['https://tcgjournal.de/kartenbilder/tpc/MP1/' + no + '/low.webp']
+  });
+}
 console.log('Recent set image fallback checks:', checks.length);
 console.log('Recent product card-list pending (metadata only):', pending.join(', ') || 'none');
 
