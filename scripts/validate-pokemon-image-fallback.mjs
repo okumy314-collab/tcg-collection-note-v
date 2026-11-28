@@ -42,6 +42,7 @@ checks.push({
 const mp1 = data.sets.find(set => set.id === 'MP1');
 const expectedMp1 = [["001","アイアント"],["002","ビリジオン"],["003","ニャオハ"],["004","ニャローテ"],["005","マスカーニャ"],["006","ピカチュウex"],["007","エモンガ"],["008","ワンパチ"],["009","パルスワン"],["010","ズピカ"],["011","ハラバリー"],["012","カビゴン"],["013","きずぐすり"],["014","ハイパーボール"],["015","ポケパッド"],["016","ポケモンいれかえ"],["017","ポケモンキャッチャー"],["018","アイリスの闘志"],["019","インフルエンサーの紹介"],["020","ウエートレス"],["021","ガイ"],["022","ジャッジマン"],["023","リーリエの決心"]];
 if (!mp1 || mp1.c.length !== expectedMp1.length) throw new Error('MP1 verified card list must contain exactly 23 records');
+if (mp1.dataStatus !== 'verified_card_list_multiple_japanese_catalogs_image_urls_http_verified') throw new Error('MP1 image verification status is not current');
 for (const [index, [no, name]] of expectedMp1.entries()) {
   const card = mp1.c[index];
   if (!card || String(card[0]) !== no || String(card[1]) !== name) {
