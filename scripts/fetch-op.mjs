@@ -169,6 +169,10 @@ async function main() {
   for (const card of unique.values()) {
     if (!card[4] && !baseByNumber.has(card[0])) baseByNumber.set(card[0], card);
   }
+  const variantIdentityFallback = {
+    'ST31-004': ['モンキー・Ｄ・ルフィ', 'Special'],
+    'ST32-002': ['光月おでん', 'Special']
+  };
   let mappedBaseImages = 0;
   let mappedParallelImages = 0;
   const missingImageBases = [];
@@ -192,12 +196,13 @@ async function main() {
       continue;
     }
     const base = baseByNumber.get(cardNumber);
-    if (!base) {
+    const identity = base ? [base[1], base[2]] : variantIdentityFallback[cardNumber];
+    if (!identity) {
       missingImageBases.push(entry.imageId);
       continue;
     }
     unique.set(`${entry.packId}|${entry.imageId}`, [
-      cardNumber, base[1], base[2], imageUrl, 1,
+      cardNumber, identity[0], identity[1], imageUrl, 1,
       entry.packId, entry.packName, `パラレル p${parallelNumber}`
     ]);
     mappedParallelImages++;
