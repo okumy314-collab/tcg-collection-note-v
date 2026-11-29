@@ -527,8 +527,8 @@ function pick(inp,id){const f=inp.files[0];if(!f)return;const im=new Image(),r=n
 function pvw(s){open_(`<div class="hd"><b>カード写真</b><button class="ib" onclick="close_()">✕</button></div><img src="${s}" style="width:100%;border-radius:12px">`)}
 let PKI=[],PKR=[],PKI_READY=false,PKI_ERROR=false,PKSEARCH=0,PKLASTNAME='';
 let YGOI=[],YGO_READY=false,YGO_ERROR=false;fetch('data/ygo-oac.json').then(r=>{if(!r.ok)throw Error('data/ygo-oac.json '+r.status);return r.json()}).then(j=>{if(j&&Array.isArray(j.cards))YGOI=j.cards;else throw Error('invalid YGO data');YGO_READY=true;if(F.g==='ygo'&&$('#fn')&&$('#fn').value.trim())cand()}).catch(()=>{YGO_ERROR=true;YGO_READY=true;if(F.g==='ygo'&&$('#fn')&&$('#fn').value.trim())cand()});
-fetch('data/poke.json').then(r=>{if(!r.ok)throw Error('data/poke.json '+r.status);return r.json()}).then(j=>{if(j&&Array.isArray(j.sets))j.sets.forEach(s=>(s.c||[]).forEach(c=>PKI.push({n:c[1],l:String(c[0]),s,setId:s.id+'-'+String(c[0])})));PKI_READY=true}).catch(()=>{PKI_ERROR=true;PKI_READY=true});
-const cimg=x=>x.img||(x.s&&x.s.r?`https://assets.tcgdex.net/ja/${x.s.r}/${x.s.id}/${x.l}/low.webp`:'');
+fetch('data/poke.json').then(r=>{if(!r.ok)throw Error('data/poke.json '+r.status);return r.json()}).then(j=>{if(j&&Array.isArray(j.sets))j.sets.forEach(s=>(s.c||[]).forEach(c=>PKI.push({n:c[1],l:String(c[0]),rarity:String(c[2]||''),s,setId:s.id+'-'+String(c[0])})));PKI_READY=true}).catch(()=>{PKI_ERROR=true;PKI_READY=true});
+const cimg=x=>x.img||(x.s&&x.s.id==='M7'?'':(x.s&&x.s.r?`https://assets.tcgdex.net/ja/${x.s.r}/${x.s.id}/${x.l}/low.webp`:''));
 let OPI=[],OPR=[],OPSEARCH=0,OP_READY=false,OP_ERROR=false;
 fetch('data/op.json').then(r=>{if(!r.ok)throw Error('data/op.json '+r.status);return r.json()}).then(j=>{
  if(j&&Array.isArray(j.cards))OPI=j.cards.map(a=>({no:String(a[0]||''),n:String(a[1]||''),rarity:String(a[2]||''),img:String(a[3]||''),parallel:Number(a[4]||0),packId:String(a[5]||''),packName:String(a[6]||'')}));
@@ -658,7 +658,7 @@ async function pickc(i){
   b.innerHTML='<div style="font-size:11px;color:var(--mu);margin-top:6px">選択したカードの詳細を確認中…</div>';
   try{
    const r=await fetch('https://api.tcgdex.net/v2/ja/cards/'+encodeURIComponent(x.setId));
-   if(r.ok){const d=await r.json();detail={...x,...d,n:d.name||x.n,l:String(d.localId??x.l),img:d.image?d.image+'/low.webp':x.img,setName:d.set?.name||x.setName||'',setSeries:d.set?.serie?.name||x.setSeries||'',rarity:d.rarity||''};
+   if(r.ok){const d=await r.json();detail={...x,...d,n:d.name||x.n,l:String(d.localId??x.l),img:d.image?d.image+'/low.webp':x.img,setName:d.set?.name||x.setName||'',setSeries:d.set?.serie?.name||x.setSeries||'',rarity:d.rarity||x.rarity||''};
     const count=d.set?.cardCount?.official||d.set?.cardCount?.total;
     detail.cardNo=String(d.localId??x.l)+(count?'/'+count:'');
    }
