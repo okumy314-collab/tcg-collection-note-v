@@ -85,7 +85,17 @@ async function main() {
     }
     if (!previous) unique.set(key, card);
   }
-  // Keep newly released Japanese booster/extra-booster cards available even when\n  // the upstream mirror has not published the corresponding pack JSON yet.\n  const latest = JSON.parse(await readFile('data/op-latest.json', 'utf8'));\n  if (!Array.isArray(latest.cards)) throw new Error('最新弾の追加データ形式が不正です');\n  for (const card of latest.cards) {\n    if (!Array.isArray(card) || card.length !== 7 || !card[0] || !card[1] || !card[2] || !card[3]) {\n      throw new Error('最新弾のカード行が不正です: ' + JSON.stringify(card));\n    }\n    unique.set(String(card[0]).trim().toUpperCase(), card);\n  }\n  const cards = [...unique.values()];
+  // Keep newly released Japanese booster/extra-booster cards available even when
+  // the upstream mirror has not published the corresponding pack JSON yet.
+  const latest = JSON.parse(await readFile('data/op-latest.json', 'utf8'));
+  if (!Array.isArray(latest.cards)) throw new Error('最新弾の追加データ形式が不正です');
+  for (const card of latest.cards) {
+    if (!Array.isArray(card) || card.length !== 7 || !card[0] || !card[1] || !card[2] || !card[3]) {
+      throw new Error('最新弾のカード行が不正です: ' + JSON.stringify(card));
+    }
+    unique.set(String(card[0]).trim().toUpperCase(), card);
+  }
+  const cards = [...unique.values()];
 
   if (cards.length < 200) {
     throw new Error(`有効なカード数が不足しています: ${cards.length}件`);
