@@ -42,7 +42,7 @@ const m6aCardNames = ["タマタマ","アローラ ナッシー","バルビー�
 if (m6aCardNames.length !== 176) throw new Error('M6a card list length mismatch: ' + m6aCardNames.length);
 const recentMetadata = [
   { id: 'M6a', n: '30th CELEBRATION', r: 'MEGA', t: 176, source: 'https://pooka.app/ja/list/set/cards/ja-m6a/30th%20Celebration' },
-  { id: 'M7', n: 'ハドウシーカー', r: 'MEGA', t: 113, source: 'https://www.pokemon-card.com/ex/m7/' },
+  { id: 'M7', n: 'ハドウシーカー', r: 'MEGA', t: 114, source: 'https://www.pokemon-card.com/ex/m7/' },
   { id: 'MF', n: '30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー', r: 'MEGA', t: 49, source: 'https://www.30th.pokemon-card.com/' },
   { id: 'MP1', n: 'スタートデッキ100 バトルコレクション コロちゃおVer.', r: 'MEGA', t: 23, source: 'https://www.pokemon-card.com/' },
   { id: 'MBD', n: 'スターターセットMEGA メガディアンシーex', r: 'MEGA', t: 22, source: 'https://www.pokemon-card.com/' },
@@ -71,6 +71,24 @@ if (m7Set) {
   m7Set.dataStatus = '79_verified_card_names_and_rarities_imported_image_verification_pending';
   m7Set.cardListSource = 'https://samuraiswordtokyojp.com/pages/m7-card-list';
   console.log('M7 verified checklist merged:', m7Set.c.length);
+}
+const m7SecretCards = [["079","マダツボミ","AR"],["080","キュウコン","AR"],["081","カメックス","AR"],["082","ブイゼル","AR"],["083","ヤレユータン","AR"],["084","ブリムオン","AR"],["085","リオル","AR"],["086","ルチャブル","AR"],["087","タイレーツ","AR"],["088","キラーメ","AR"],["089","ペルシアン","AR"],["090","レジギガス","AR"],["091","ジュカインex","SR"],["092","フローゼルex","SR"],["093","メガアブソルZex","SR"],["094","シンボラーex","SR"],["095","メガキラフロルex","SR"],["096","メガルカリオZex","SR"],["097","トゲデマルex","SR"],["098","メガガブリアスZex","SR"],["099","ポケギア3.0","SR"],["100","きずなのタスキ","SR"],["101","コルニの本気","SR"],["102","マキシの熱血","SR"],["103","レポーター","SR"],["104","ファイトアリーナ","SR"],["105","超エネルギー","SR"],["106","悪エネルギー","SR"],["107","鋼エネルギー","SR"],["108","メガアブソルZex","SAR"],["109","シンボラーex","SAR"],["110","メガルカリオZex","SAR"],["111","メガガブリアスZex","SAR"],["112","コルニの本気","SAR"],["114","メガルカリオZex","MUR"]];
+const m7Set = sets.find(s => s.id === 'M7');
+if (m7Set) {
+  const mergedM7 = new Map((m7Set.c || []).map(card => [String(card[0]), card]));
+  for (const [localId, name, rarity] of m7SecretCards) {
+    const current = mergedM7.get(localId);
+    if (current && String(current[1]) !== name) throw new Error('M7 card name conflict at ' + localId);
+    mergedM7.set(localId, [localId, name, current?.[2] || rarity]);
+  }
+  m7Set.c = [...mergedM7.values()].sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, { numeric: true }));
+  if (m7Set.c.length !== 114 || new Set(m7Set.c.map(card => String(card[0]))).size !== 114) {
+    throw new Error('M7 checklist must contain exactly 114 unique cards: ' + m7Set.c.length);
+  }
+  m7Set.t = 114;
+  m7Set.dataStatus = '114_card_names_and_rarities_imported_image_verification_pending';
+  m7Set.cardListSource = 'https://www.pokeca-info.com/hadou-seeker-cardlist/';
+  console.log('M7 complete checklist verified:', m7Set.c.length);
 }
 const m6a = sets.find(s => s.id === 'M6a');
 if (m6a && m6a.c.length === 0) {
