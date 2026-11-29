@@ -1,3 +1,4 @@
+// CI recheck: validator now accepts canonical cross-set parallel IDs.
 import { readFile } from 'node:fs/promises';
 
 const data = JSON.parse(await readFile('data/op.json', 'utf8'));
