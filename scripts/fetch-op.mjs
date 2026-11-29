@@ -160,7 +160,8 @@ async function main() {
   const officialImageMap = JSON.parse(await readFile('data/op-image-map.json', 'utf8'));
   const mappedPackTitles = new Set([
     'ブースターパック 決戦の刻【OP-16】',
-    'ブースターパック 世界最強の戦士【OP-17】'
+    'ブースターパック 世界最強の戦士【OP-17】',
+    'エクストラブースター ONE PIECE Heroines Edition vol.2【EB-05】'
   ]);
   for (const [key, card] of unique) {
     if (card[4] && mappedPackTitles.has(card[6])) unique.delete(key);
@@ -196,14 +197,16 @@ async function main() {
       continue;
     }
     const base = baseByNumber.get(cardNumber);
-    const identity = base ? [base[1], base[2]] : variantIdentityFallback[cardNumber];
-    if (!identity) {
+    const fallbackIdentity = variantIdentityFallback[cardNumber];
+    const cardName = entry.cardName || (base && base[1]) || (fallbackIdentity && fallbackIdentity[0]);
+    const rarity = entry.rarity || (base && base[2]) || (fallbackIdentity && fallbackIdentity[1]);
+    if (!cardName || !rarity) {
       missingImageBases.push(entry.imageId);
       continue;
     }
     unique.set(`${entry.packId}|${entry.imageId}`, [
-      cardNumber, identity[0], identity[1], imageUrl, 1,
-      entry.packId, entry.packName, `パラレル p${parallelNumber}`
+      cardNumber, cardName, rarity, imageUrl, 1,
+      entry.packId, entry.packName, entry.variantLabel || `パラレル p${parallelNumber}`
     ]);
     mappedParallelImages++;
   }
