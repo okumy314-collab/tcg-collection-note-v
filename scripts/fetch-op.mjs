@@ -149,6 +149,12 @@ async function main() {
   for (const [number, name, rarity] of op17Variants) {
     unique.set(number + '|op17-variant-' + unique.size, [number, name, rarity, '', 1, '550117', 'ブースターパック 世界最強の戦士【OP-17】']);
   }
+  // OP-16 alternate/SP/Treasure Rare variants listed with the product.
+  const op16Variants = [["EB04-054","バーソロミュー・くま","Special"],["OP10-045","キャベンディッシュ","Special"],["OP11-067","シャーロット・カタクリ","Special"],["OP14-029","たしぎ","Special"],["OP14-084","ミス・オールサンデー","Special"],["OP16-042","インペルダウンの囚人","TreasureRare"],["ST15-005","ポートガス・Ｄ・エース","Special"]];
+  for (const [number, name, rarity] of op16Variants) unique.set(number + '|op16-variant-' + unique.size, [number, name, rarity, '', 1, '550116', 'ブースターパック 決戦の刻【OP-16】']);
+  // EB-05 reprint leaders, SPs and special parallels listed with the product.
+  const eb05Variants = [["EB03-001","ネフェルタリ・ビビ","Leader"],["EB05-006","ミス・バッキンガム・ステューシー","Special"],["EB05-016","ニコ・ロビン","Special"],["EB05-031","ヴィンスモーク・レイジュ","Special"],["OP01-016","ナミ","Special"],["OP11-022","しらほし","Leader"],["OP11-041","ナミ","Leader"],["OP13-100","ジュエリー・ボニー","Leader"],["OP14-033","ペローナ","Special"],["OP14-041","ボア・ハンコック","Leader"],["OP15-039","レベッカ","Leader"],["OP17-081","ゲルズ","Special"],["OP17-109","シャーロット・プリン","Special"],["ST17-004","ボア・ハンコック","Special"],["EB05-055","ナミ","SuperRare"],["EB05-010","ニコ・ロビン","Leader"],["EB05-014","しらほし","SuperRare"]];
+  for (const [number, name, rarity] of eb05Variants) unique.set(number + '|eb05-variant-' + unique.size, [number, name, rarity, '', 1, '550205', 'エクストラブースター ONE PIECE Heroines Edition vol.2【EB-05】']);
   const cards = [...unique.values()];
 
   if (cards.length < 200) {
