@@ -210,8 +210,10 @@ async function main() {
     ]);
     mappedParallelImages++;
   }
-  if (missingImageBases.length) {
-    console.warn('公式画像IDに対応する基本カードが見つかりません:', missingImageBases.slice(0, 20).join(', '));
+  const expectedBaseImages = (officialImageMap.cards || []).filter(entry => !/_p\\d+$/.test(String(entry.imageId))).length;
+  const expectedParallelImages = (officialImageMap.cards || []).length - expectedBaseImages;
+  if (missingImageBases.length || mappedBaseImages !== expectedBaseImages || mappedParallelImages !== expectedParallelImages) {
+    throw new Error(`Official image-map validation failed: missing ${missingImageBases.length}, base ${mappedBaseImages}/${expectedBaseImages}, parallel ${mappedParallelImages}/${expectedParallelImages}`);
   }
   console.log(`Official locator images merged: base ${mappedBaseImages}, parallel ${mappedParallelImages}`);
 
