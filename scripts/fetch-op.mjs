@@ -107,6 +107,16 @@ async function main() {
     unique.set(number + '|op18-official', [number, name, op18Rarity[rarityCode],
       'https://www.onepiece-cardgame.com/images/cardlist/card/' + number + '.png?261124=', 0, '550118', op18PackTitle]);
   }
+  // EB-05 numbered Japanese base checklist, verified against the published card list.
+  // Image URLs are intentionally blank until an exact official asset is confirmed.
+  const eb05Rows = [["EB05-001","ジュエリー・ボニー","SR"],["EB05-002","ドール","R"],["EB05-003","パシア","C"],["EB05-004","ベビー５","R"],["EB05-005","ベロ・ベティ","C"],["EB05-006","ミス・バッキンガム・ステューシー","SR"],["EB05-007","モネ","C"],["EB05-008","ルフィ…今の内じゃ","C"],["EB05-009","私と一緒に死んで!!!","R"],["EB05-010","ニコ・ロビン","L"],["EB05-011","オトヒメ","C"],["EB05-012","ケイミー","R"],["EB05-013","シャーリー","C"],["EB05-014","しらほし","SR"],["EB05-015","たしぎ","C"],["EB05-016","ニコ・ロビン","SR"],["EB05-017","マーメイドカフェダンサーズ","C"],["EB05-018","レベッカ","R"],["EB05-019","開国するんだ!!一緒に戦わせて欲しい!!!","C"],["EB05-020","しらほしと申します!!","R"],["EB05-021","アルビダ","SR"],["EB05-022","オクトパ子","C"],["EB05-023","お染","C"],["EB05-024","サディちゃん","R"],["EB05-025","ドミノ","C"],["EB05-026","ヒナ","C"],["EB05-027","ひばり","R"],["EB05-028","ボア・ハンコック","R"],["EB05-029","袷羽檻","C"],["EB05-030","みんな元気でね♡","R"],["EB05-031","ヴィンスモーク・レイジュ","R"],["EB05-032","うるティ","C"],["EB05-033","ニコ・ロビン","R"],["EB05-034","シュガー","SR"],["EB05-035","スピード","C"],["EB05-036","つる","C"],["EB05-037","ブラックマリア","R"],["EB05-038","ルシアン","C"],["EB05-039","桃色毒矢","C"],["EB05-040","私のこと必要なんでしょ!!?♡","R"],["EB05-041","コアラ","C"],["EB05-042","しのぶ","C"],["EB05-043","ペローナ","R"],["EB05-044","ミス・ファーザーズデー","R"],["EB05-045","ミス・マンデー","C"],["EB05-046","ヤマト","SR"],["EB05-047","リプリー","R"],["EB05-048","スティンガーヘッジホッグ","R"],["EB05-049","特ホロ","C"],["EB05-050","アトラス","R"],["EB05-051","あひる","C"],["EB05-052","グロリオーサ","SR"],["EB05-053","シャーロット・プラリネ","C"],["EB05-054","シャーロット・ブリュレ","C"],["EB05-055","ナミ","SR"],["EB05-056","ニコ・オルビア","C"],["EB05-057","ノジコ","R"],["EB05-058","ベルメール","C"],["EB05-059","“シャーロット”“プリン”様だ!!","R"],["EB05-060","「リリス」を頼む!!!","C"],["EB05-061","ナミ","SEC"]];
+  const eb05Rarity = { L: 'Leader', C: 'Common', R: 'Rare', SR: 'SuperRare', SEC: 'SecretRare' };
+  const eb05PackTitle = 'エクストラブースター ONE PIECE Heroines Edition vol.2【EB-05】';
+  for (const [number, name, rarityCode] of eb05Rows) {
+    const existing = [...unique.values()].find(card => card[0] === number);
+    if (existing) continue;
+    unique.set(number + '|eb05-verified', [number, name, eb05Rarity[rarityCode], '', 0, '550205', eb05PackTitle]);
+  }
   const cards = [...unique.values()];
 
   if (cards.length < 200) {
