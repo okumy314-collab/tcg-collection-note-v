@@ -11,7 +11,7 @@ const selected = [];
 for (const spec of specs) {
   const rows = data.cards.filter(card => String(card[5]) === spec.packId);
   if (rows.length !== spec.count) {
-    throw new Error(spec.prefix + ' base card count mismatch: ' + rows.length + '/' + spec.count);
+    throw new Error(spec.prefix + ' card record count mismatch: ' + rows.length + '/' + spec.count);
   }
   const baseRows = rows.filter(row => row[4] === 0);
   if (baseRows.length !== spec.baseCount) throw new Error(spec.prefix + ' base count mismatch: ' + baseRows.length + '/' + spec.baseCount);
@@ -26,7 +26,7 @@ for (const spec of specs) {
     if (row[3] !== expectedUrl) throw new Error(spec.prefix + ' image URL mismatch: ' + row[0]);
     selected.push(row);
   }
-  for (let n = 1; n <= spec.count; n++) {
+  for (let n = 1; n <= spec.baseCount; n++) {
     const number = spec.prefix + '-' + String(n).padStart(3, '0');
     if (!ids.has(number)) throw new Error(spec.prefix + ' missing base card: ' + number);
   }
@@ -56,7 +56,7 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: 8 }, () => worker()));
-console.log('PASS official OP18/EB05 base image endpoints: ' + passed + '/' + selected.length);
+console.log('PASS official OP18/EB05 image endpoints: ' + passed + '/' + selected.length);
 if (failures.length) {
   for (const failure of failures.slice(0, 20)) console.error('FAIL', JSON.stringify(failure));
   throw new Error(failures.length + ' official One Piece image endpoints failed');
