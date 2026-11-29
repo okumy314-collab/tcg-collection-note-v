@@ -17,7 +17,7 @@ for (const spec of specs) {
   if (baseRows.length !== spec.baseCount) throw new Error(spec.prefix + ' base count mismatch: ' + baseRows.length + '/' + spec.baseCount);
   const ids = new Set();
   for (const row of rows) {
-    if (row.length !== 7 || !/^[A-Z0-9]+-\\d{3}(?:_p\\d+)?$/i.test(String(row[0])) || ![0, 1].includes(row[4])) {
+    if (row.length !== 7 || !/^[A-Z0-9]+-\d{3}(?:_p\d+)?$/i.test(String(row[0])) || ![0, 1].includes(row[4])) {
       throw new Error(spec.prefix + ' row schema/identity mismatch: ' + JSON.stringify(row));
     }
     if (ids.has(row[0])) throw new Error(spec.prefix + ' duplicate card number: ' + row[0]);
