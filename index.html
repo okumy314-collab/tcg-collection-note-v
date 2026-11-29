@@ -659,7 +659,7 @@ async function pickc(i){
   b.innerHTML='<div style="font-size:11px;color:var(--mu);margin-top:6px">選択したカードの詳細を確認中…</div>';
   try{
    const r=await fetch('https://api.tcgdex.net/v2/ja/cards/'+encodeURIComponent(x.setId));
-   if(r.ok){const d=await r.json();detail={...x,...d,n:d.name||x.n,l:String(d.localId??x.l),img:d.image?d.image+'/low.webp':x.img,setName:d.set?.name||x.setName||'',setSeries:d.set?.serie?.name||x.setSeries||'',rarity:d.rarity||x.rarity||''};
+   if(r.ok){const d=await r.json();detail={...x,...d,n:d.name||x.n,l:String(d.localId??x.l),img:x.img||(d.image?d.image+'/low.webp':''),setName:d.set?.name||x.setName||'',setSeries:d.set?.serie?.name||x.setSeries||'',rarity:d.rarity||x.rarity||''};
     const count=d.set?.cardCount?.official||d.set?.cardCount?.total;
     detail.cardNo=String(d.localId??x.l)+(count?'/'+count:'');
    }
