@@ -42,6 +42,7 @@ const m6aCardNames = ["タマタマ","アローラ ナッシー","バルビー�
 if (m6aCardNames.length !== 176) throw new Error('M6a card list length mismatch: ' + m6aCardNames.length);
 const recentMetadata = [
   { id: 'M6a', n: '30th CELEBRATION', r: 'MEGA', t: 176, source: 'https://pooka.app/ja/list/set/cards/ja-m6a/30th%20Celebration' },
+  { id: 'M7', n: 'ハドウシーカー', r: 'MEGA', t: 113, source: 'https://www.pokemon-card.com/ex/m7/' },
   { id: 'MF', n: '30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー', r: 'MEGA', t: 49, source: 'https://www.30th.pokemon-card.com/' },
   { id: 'MP1', n: 'スタートデッキ100 バトルコレクション コロちゃおVer.', r: 'MEGA', t: 23, source: 'https://www.pokemon-card.com/' },
   { id: 'MBD', n: 'スターターセットMEGA メガディアンシーex', r: 'MEGA', t: 22, source: 'https://www.pokemon-card.com/' },
@@ -91,7 +92,7 @@ for (const set of sets) {
   console.log('recovered from global card index:', set.id, set.c.length);
 }
 const emptySets = sets.filter(s => s.c.length === 0 && Number(s.t) > 0);
-const recentSetIds = new Set(['M1L','M1S','M2','M2a','M3','M4','M5','M6','M6a','MF','MP1','MBD','MBG','MA','MC','SV10','SV11B','SV11W','SV9','SV9a']);
+const recentSetIds = new Set(['M1L','M1S','M2','M2a','M3','M4','M5','M6','M6a','M7','MF','MP1','MBD','MBG','MA','MC','SV10','SV11B','SV11W','SV9','SV9a']);
 const recentSets = sets.filter(s => recentSetIds.has(s.id));
 const missingRecentSets = [...recentSetIds].filter(id => !bySetId.has(id));
 const emptyRecentSets = recentSets.filter(s => s.c.length === 0);
