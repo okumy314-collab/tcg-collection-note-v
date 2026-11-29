@@ -178,7 +178,7 @@ async function main() {
   let mappedParallelImages = 0;
   const missingImageBases = [];
   for (const entry of officialImageMap.cards || []) {
-    const match = String(entry.imageId).match(/^(.+?)(_p(\\d+))?$/);
+    const match = String(entry.imageId).match(/^(.+?)(_p(\d+))?$/);
     if (!match) continue;
     const cardNumber = match[1];
     const parallelNumber = match[3] ? Number(match[3]) : 0;
