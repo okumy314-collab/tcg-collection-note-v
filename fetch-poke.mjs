@@ -55,6 +55,23 @@ for (const meta of recentMetadata) {
   sets.push({ ...meta, c: [], dataStatus: 'series_registered_card_list_pending' });
   addedRecentMetadata++;
 }
+const m7VerifiedCards = [["001","マダツボミ","C"],["002","ウツドン","C"],["003","ウツボット","U"],["004","ヤンヤンマ","C"],["005","メガヤンマ","U"],["006","キモリ","C"],["007","ジュプトル","C"],["008","ジュカインex","RR"],["009","カブルモ","C"],["010","チョボマキ","C"],["011","アギルダー","U"],["012","ロコン","C"],["013","キュウコン","U"],["014","ゼニガメ","C"],["015","カメール","C"],["016","カメックス","R"],["017","ウパー","C"],["018","ヌオー","U"],["019","ブイゼル","C"],["020","フローゼルex","RR"],["021","フリージオ","C"],["022","オドリドリ","C"],["023","パモ","C"],["024","パモット","C"],["025","パーモット","R"],["026","ネイティ","C"],["027","ネイティオ","U"],["028","アサナン","C"],["029","チャーレム","U"],["030","メガアブソルZex","RR"],["031","シンボラーex","RR"],["032","メロエッタ","C"],["033","ヤレユータン","R"],["034","ミブリム","C"],["035","テブリム","C"],["036","ブリムオン","U"],["037","ワンリキー","C"],["038","ゴーリキー","C"],["039","カイリキー","U"],["040","カポエラー","C"],["041","ナックラー","C"],["042","ドジョッチ","C"],["043","ナマズン","U"],["044","リオル","C"],["045","ナゲキ","C"],["046","ルチャブル","U"],["047","タイレーツ","U"],["048","ダクマ","C"],["049","いちげきウーラオス","R"],["050","れんげきウーラオス","R"],["051","マーイーカ","C"],["052","カラマネロ","U"],["053","キラーメ","C"],["054","メガキラフロルex","RR"],["055","ディンルー","R"],["056","クチート","U"],["057","メガルカリオZex","RR"],["058","シュバルゴ","U"],["059","トゲデマルex","RR"],["060","ブロロン","C"],["061","ブロロローム","R"],["062","ミミズズ","C"],["063","ビブラーバ","C"],["064","フライゴン","U"],["065","フカマル","C"],["066","ガバイト","C"],["067","メガガブリアスZex","RR"],["068","ジジーロン","U"],["069","ニャース","C"],["070","ペルシアン","U"],["071","カクレオン","U"],["072","ゴンベ","C"],["073","レジギガス","R"],["074","きずなのタスキ","U"],["075","コルニの本気","U"],["076","マキシの熱血","U"],["077","レポーター","U"],["078","ファイトアリーナ","U"],["113","マキシの熱血","SAR"]];
+const m7Set = sets.find(s => s.id === 'M7');
+if (m7Set) {
+  const mergedM7 = new Map((m7Set.c || []).map(card => [String(card[0]), card]));
+  for (const [localId, name, rarity] of m7VerifiedCards) {
+    const current = mergedM7.get(localId);
+    if (current) {
+      if (String(current[1]) === name) mergedM7.set(localId, [current[0], current[1], current[2] || rarity]);
+    } else {
+      mergedM7.set(localId, [localId, name, rarity]);
+    }
+  }
+  m7Set.c = [...mergedM7.values()].sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, { numeric: true }));
+  m7Set.dataStatus = '79_verified_card_names_and_rarities_imported_image_verification_pending';
+  m7Set.cardListSource = 'https://samuraiswordtokyojp.com/pages/m7-card-list';
+  console.log('M7 verified checklist merged:', m7Set.c.length);
+}
 const m6a = sets.find(s => s.id === 'M6a');
 if (m6a && m6a.c.length === 0) {
   m6a.c = m6aCardNames.map((name, i) => [String(i + 1).padStart(3, '0'), name]);
