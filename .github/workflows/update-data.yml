@@ -9,6 +9,7 @@ on:
       - "index.html"
       - "fetch-poke.mjs"
       - "scripts/fetch-op.mjs"
+      - "data/op-image-map.json"
       - ".github/workflows/update-data.yml"
   workflow_dispatch:
   schedule:
