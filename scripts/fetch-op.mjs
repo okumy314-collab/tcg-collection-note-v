@@ -58,6 +58,23 @@ async function main() {
     throw new Error(`パックデータのファイル数が少なすぎます: ${paths.length}件`);
   }
 
+  // Do not publish a silently stale One Piece master. These Japanese products
+  // are already released/announced by 2026-11-30 and must exist in the source
+  // before the generated master can be considered current.
+  const requiredRecentPacks = {
+    '550116': 'OP-16 決戦の刻',
+    '550117': 'OP-17 世界最強の戦士',
+    '550205': 'EB-05 ONE PIECE Heroines Edition vol.2',
+    '550118': 'OP-18 神の支配'
+  };
+  const missingRecentPacks = Object.entries(requiredRecentPacks).filter(([id]) =>
+    !packs[id] || !paths.includes(`japanese/data/${id}.json`)
+  );
+  if (missingRecentPacks.length) {
+    throw new Error('ワンピース最新弾データが取得元に未反映のため、既存マスターを保護して更新を中止します: ' +
+      missingRecentPacks.map(([id, title]) => `${title} (${id})`).join(', '));
+  }
+
   const results = [];
   const batchSize = 8;
   for (let i = 0; i < paths.length; i += batchSize) {
