@@ -137,6 +137,12 @@ async function main() {
     if (existing) continue;
     unique.set(number + '|op17-verified', [number, name, op17Rarity[rarityCode], '', 0, '550117', op17PackTitle]);
   }
+  // OP-18 alternate-art/special variants listed with the set checklist.
+  // Variant-specific images remain blank until exact image assets are verified.
+  const op18Variants = [["OP18-065","軍子宮","SuperRare"],["OP18-031","ニコ・ロビン","SecretRare"],["OP18-119","シャムロック聖","SecretRare"],["OP17-119","ロキ","SecretRare"],["OP18-060","軍子宮","Leader"]];
+  for (const [number, name, rarity] of op18Variants) {
+    unique.set(number + '|op18-variant', [number, name, rarity, '', 1, '550118', 'ブースターパック 神の支配【OP-18】']);
+  }
   const cards = [...unique.values()];
 
   if (cards.length < 200) {
