@@ -86,6 +86,17 @@ if (m7Set) {
     throw new Error('M7 checklist must contain exactly 114 unique cards: ' + m7Set.c.length);
   }
   const m7OfficialImages = {
+    '059': 'https://www.pokemon-card.com/assets/images/card_images/large/M7/050914_P_TOGEDEMARUIEKKUSU.jpg',
+    '060': 'https://www.pokemon-card.com/assets/images/card_images/large/M7/050915_P_BURORON.jpg',
+    '062': 'https://www.pokemon-card.com/assets/images/card_images/large/M7/050917_P_MIMIZUZU.jpg',
+    '063': 'https://www.pokemon-card.com/assets/images/card_images/large/M7/050918_P_BIBURABA.jpg',
+    '064': 'https://www.pokemon-card.com/assets/images/card_images/large/M7/050919_P_FURAIGON.jpg',
+    '069': 'https://www.pokemon-card.com/assets/images/card_images/large/M7/050924_P_NIXYASU.jpg',
+    '070': 'https://www.pokemon-card.com/assets/images/card_images/large/M7/050925_P_PERUSHIAN.jpg',
+    '071': 'https://www.pokemon-card.com/assets/images/card_images/large/M7/050926_P_KAKUREON.jpg',
+    '074': 'https://www.pokemon-card.com/assets/images/card_images/large/M7/050929_T_KIZUNANOTASUKI.jpg',
+    '077': 'https://www.pokemon-card.com/assets/images/card_images/large/M7/050932_T_REPOTA.jpg',
+    '078': 'https://www.pokemon-card.com/assets/images/card_images/large/M7/050933_T_FUAITOARINA.jpg',
     '013': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-013-gpz4x.webp',
     '020': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-020-ubnz7.webp',
     '030': 'https://www.pokemon-card.com/ex/m7/assets/images/modal_card_be3fz.webp',
@@ -98,8 +109,8 @@ if (m7Set) {
     '061': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-061-npdfz.webp',
     '067': 'https://www.pokemon-card.com/ex/m7/assets/images/modal_card_h8s4g.webp',
     '068': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-068-k588g.webp',
-    '075': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-075-h3g27.webp',
-    '076': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-076-uzfw9.webp',
+    '075': 'https://www.pokemon-card.com/assets/images/card_images/large/M7/050930_T_KORUNINOHONKI.jpg',
+    '076': 'https://www.pokemon-card.com/assets/images/card_images/large/M7/050931_T_MAKISHINONEKKETSU.jpg',
     '113': 'https://www.pokemon-card.com/ex/m7/assets/images/illust_m7_113_m01h7.webp'
   };
   for (const card of m7Set.c) {
@@ -107,7 +118,8 @@ if (m7Set) {
     if (officialImage) card[3] = officialImage;
   }
   m7Set.t = 114;
-  m7Set.dataStatus = '114_card_names_and_rarities_verified_15_official_images_mapped_99_pending';
+  const m7MappedImageCount = m7Set.c.filter(card => Boolean(card[3])).length;
+  m7Set.dataStatus = `114_card_names_and_rarities_verified_${m7MappedImageCount}_official_images_mapped_${114 - m7MappedImageCount}_pending`;
   m7Set.cardListSource = 'https://www.pokeca-info.com/hadou-seeker-cardlist/';
   console.log('M7 complete checklist verified:', m7Set.c.length);
 }
