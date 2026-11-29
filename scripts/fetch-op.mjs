@@ -143,6 +143,12 @@ async function main() {
   for (const [number, name, rarity] of op18Variants) {
     unique.set(number + '|op18-variant', [number, name, rarity, '', 1, '550118', 'ブースターパック 神の支配【OP-18】']);
   }
+  // OP-17 alternate arts, SPs and Treasure Rare listed with this product.
+  // Keep variant image URLs empty until the exact version asset is confirmed.
+  const op17Variants = [["EB04-007","ロロノア・ゾロ","Special"],["EB04-061","モンキー・Ｄ・ルフィ","SecretRare"],["OP12-056","モンキー・Ｄ・ガープ","Special"],["OP13-028","シャンクス","Special"],["OP14-108","シルバーズ・レイリー","Special"],["OP16-098","ヤマト","Special"],["OP17-033","ラッキー・ルウ","TreasureRare"],["P-084","バギー","Special"],["P-107","ゴール・Ｄ・ロジャー","Special"],["ST27-005","マーシャル・Ｄ・ティーチ","Special"],["ST31-004","モンキー・Ｄ・ルフィ","Special"],["ST32-002","光月おでん","Special"],["OP17-118","ロックス・Ｄ・ジーベック","SecretRare"],["OP17-022","シャンクス","SuperRare"],["OP17-079","モンキー・Ｄ・ルフィ","Leader"],["OP17-005","エドワード・ニューゲート","SuperRare"],["OP17-112","シャーロット・リンリン","SuperRare"],["OP17-062","カイドウ","SuperRare"],["OP17-062","カイドウ","SuperRare"]];
+  for (const [number, name, rarity] of op17Variants) {
+    unique.set(number + '|op17-variant-' + unique.size, [number, name, rarity, '', 1, '550117', 'ブースターパック 世界最強の戦士【OP-17】']);
+  }
   const cards = [...unique.values()];
 
   if (cards.length < 200) {
