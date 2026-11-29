@@ -34,6 +34,25 @@ for (const spec of specs) {
   console.log('PASS ' + spec.prefix + ' identities and metadata: ' + rows.length);
 }
 
+// Japanese official card-list IDs differ from some English-list printings.
+// Pin these known cross-set variants so an English suffix/name is never
+// mistaken for the Japanese official image identity.
+const verifiedJapaneseVariants = [
+  ['OP17-040_p1', 'エドワード・ニューゲート', 'Special'],
+  ['OP18-064_p1', 'キリンガム聖', 'TreasureRare'],
+  ['OP11-041_p2', 'ナミ', 'Leader'],
+  ['OP14-033_p3', 'ペローナ', 'Special']
+];
+for (const [id, name, rarity] of verifiedJapaneseVariants) {
+  const row = selected.find(card => card[0] === id);
+  if (!row || row[1] !== name || row[2] !== rarity) {
+    throw new Error('Japanese official variant identity mismatch: ' + id);
+  }
+  const expected = 'https://www.onepiece-cardgame.com/images/cardlist/card/' + id + '.png?261124=';
+  if (row[3] !== expected) throw new Error('Japanese official variant image mismatch: ' + id);
+}
+console.log('PASS Japanese cross-set variant identities: ' + verifiedJapaneseVariants.length);
+
 let cursor = 0;
 let passed = 0;
 const failures = [];
