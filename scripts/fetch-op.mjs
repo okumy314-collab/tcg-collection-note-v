@@ -210,7 +210,7 @@ async function main() {
     ]);
     mappedParallelImages++;
   }
-  const expectedBaseImages = (officialImageMap.cards || []).filter(entry => !/_p\\d+$/.test(String(entry.imageId))).length;
+  const expectedBaseImages = (officialImageMap.cards || []).filter(entry => !/_p\d+$/.test(String(entry.imageId))).length;
   const expectedParallelImages = (officialImageMap.cards || []).length - expectedBaseImages;
   if (missingImageBases.length || mappedBaseImages !== expectedBaseImages || mappedParallelImages !== expectedParallelImages) {
     throw new Error(`Official image-map validation failed: missing ${missingImageBases.length}, base ${mappedBaseImages}/${expectedBaseImages}, parallel ${mappedParallelImages}/${expectedParallelImages}`);
