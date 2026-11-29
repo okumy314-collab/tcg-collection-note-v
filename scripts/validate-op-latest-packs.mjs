@@ -4,8 +4,8 @@ const data = JSON.parse(await readFile('data/op.json', 'utf8'));
 if (!Array.isArray(data.cards)) throw new Error('One Piece card master is missing cards[]');
 
 const specs = [
-  { prefix: 'OP18', packId: '550118', count: 119 },
-  { prefix: 'EB05', packId: '550205', count: 61 }
+  { prefix: 'OP18', packId: '550118', baseCount: 119, count: 159 },
+  { prefix: 'EB05', packId: '550205', baseCount: 61, count: 96 }
 ];
 const selected = [];
 for (const spec of specs) {
@@ -13,9 +13,11 @@ for (const spec of specs) {
   if (rows.length !== spec.count) {
     throw new Error(spec.prefix + ' base card count mismatch: ' + rows.length + '/' + spec.count);
   }
+  const baseRows = rows.filter(row => row[4] === 0);
+  if (baseRows.length !== spec.baseCount) throw new Error(spec.prefix + ' base count mismatch: ' + baseRows.length + '/' + spec.baseCount);
   const ids = new Set();
   for (const row of rows) {
-    if (row.length !== 7 || !String(row[0]).startsWith(spec.prefix + '-') || row[4] !== 0) {
+    if (row.length !== 7 || !String(row[0]).startsWith(spec.prefix + '-') || ![0, 1].includes(row[4])) {
       throw new Error(spec.prefix + ' row schema/identity mismatch: ' + JSON.stringify(row));
     }
     if (ids.has(row[0])) throw new Error(spec.prefix + ' duplicate card number: ' + row[0]);
