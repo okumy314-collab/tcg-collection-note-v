@@ -85,8 +85,18 @@ if (m7Set) {
   if (m7Set.c.length !== 114 || new Set(m7Set.c.map(card => String(card[0]))).size !== 114) {
     throw new Error('M7 checklist must contain exactly 114 unique cards: ' + m7Set.c.length);
   }
+  const m7OfficialImages = {
+    '030': 'https://www.pokemon-card.com/ex/m7/assets/images/new_030_be3fz.webp',
+    '057': 'https://www.pokemon-card.com/ex/m7/assets/images/new_057_bhdzs.webp',
+    '067': 'https://www.pokemon-card.com/ex/m7/assets/images/new_067_h8s4g.webp',
+    '113': 'https://www.pokemon-card.com/ex/m7/assets/images/illust_m7_113_m01h7.webp'
+  };
+  for (const card of m7Set.c) {
+    const officialImage = m7OfficialImages[String(card[0]).padStart(3, '0')];
+    if (officialImage) card[3] = officialImage;
+  }
   m7Set.t = 114;
-  m7Set.dataStatus = '114_card_names_and_rarities_imported_image_verification_pending';
+  m7Set.dataStatus = '114_card_names_and_rarities_verified_4_official_images_mapped_110_pending';
   m7Set.cardListSource = 'https://www.pokeca-info.com/hadou-seeker-cardlist/';
   console.log('M7 complete checklist verified:', m7Set.c.length);
 }
