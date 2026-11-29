@@ -86,9 +86,20 @@ if (m7Set) {
     throw new Error('M7 checklist must contain exactly 114 unique cards: ' + m7Set.c.length);
   }
   const m7OfficialImages = {
-    '030': 'https://www.pokemon-card.com/ex/m7/assets/images/new_030_be3fz.webp',
-    '057': 'https://www.pokemon-card.com/ex/m7/assets/images/new_057_bhdzs.webp',
-    '067': 'https://www.pokemon-card.com/ex/m7/assets/images/new_067_h8s4g.webp',
+    '013': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-013-gpz4x.webp',
+    '020': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-020-ubnz7.webp',
+    '030': 'https://www.pokemon-card.com/ex/m7/assets/images/modal_card_be3fz.webp',
+    '031': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-031-ukyke.webp',
+    '046': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-046-xtxsx.webp',
+    '048': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-048-i8zz7.webp',
+    '049': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-049-pk5dw.webp',
+    '050': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-050-zbsr3.webp',
+    '057': 'https://www.pokemon-card.com/ex/m7/assets/images/modal_card_bhdzs.webp',
+    '061': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-061-npdfz.webp',
+    '067': 'https://www.pokemon-card.com/ex/m7/assets/images/modal_card_h8s4g.webp',
+    '068': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-068-k588g.webp',
+    '075': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-075-h3g27.webp',
+    '076': 'https://www.pokemon-card.com/ex/m7/assets/images/card/m7-076-uzfw9.webp',
     '113': 'https://www.pokemon-card.com/ex/m7/assets/images/illust_m7_113_m01h7.webp'
   };
   for (const card of m7Set.c) {
@@ -96,7 +107,7 @@ if (m7Set) {
     if (officialImage) card[3] = officialImage;
   }
   m7Set.t = 114;
-  m7Set.dataStatus = '114_card_names_and_rarities_verified_4_official_images_mapped_110_pending';
+  m7Set.dataStatus = '114_card_names_and_rarities_verified_15_official_images_mapped_99_pending';
   m7Set.cardListSource = 'https://www.pokeca-info.com/hadou-seeker-cardlist/';
   console.log('M7 complete checklist verified:', m7Set.c.length);
 }
