@@ -542,7 +542,8 @@ function candOP(){
  if(!OP_READY){b.innerHTML='<div style="font-size:11px;color:var(--mu);margin-top:6px">ワンピースのカードデータを読み込み中…</div>';return}
  const norm=s=>String(s||'').normalize('NFKC').toLocaleLowerCase().replace(/[\s　・]/g,'');
  const nq=norm(q),nNo=norm(rawNo);
- const selectedSeries=opSeries(selectedPack);\n  OPR=OPI.filter(x=>(!selectedPack||norm(x.packName)===norm(selectedPack)||(selectedSeries&&opSeries(x.no)===selectedSeries)||opSeries(x.no)===selectedPack)&& (nNo?norm(x.no).includes(nNo):(nq&&(norm(x.n).includes(nq)||norm(x.no).includes(nq)))))
+ const selectedSeries=opSeries(selectedPack);
+  OPR=OPI.filter(x=>(!selectedPack||norm(x.packName)===norm(selectedPack)||(selectedSeries&&opSeries(x.no)===selectedSeries)||opSeries(x.no)===selectedPack)&& (nNo?norm(x.no).includes(nNo):(nq&&(norm(x.n).includes(nq)||norm(x.no).includes(nq)))))
   .sort((a,b)=>(nNo?0:(norm(a.n)===nq?0:1)-(norm(b.n)===nq?0:1))||a.no.localeCompare(b.no,'ja')).slice(0,50);
  if(seq!==OPSEARCH)return;
  b.innerHTML=OPR.length?renderOPR(OPR):'<div style="font-size:11px;color:var(--mu);margin-top:6px">一致する候補がありません。カード名またはカード番号を確認してください。</div>';
