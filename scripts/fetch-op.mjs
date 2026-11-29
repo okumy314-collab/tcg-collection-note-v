@@ -71,8 +71,9 @@ async function main() {
     !packs[id] || !paths.includes(`japanese/data/${id}.json`)
   );
   if (missingRecentPacks.length) {
-    throw new Error('ワンピース最新弾データが取得元に未反映のため、既存マスターを保護して更新を中止します: ' +
+    console.warn('ワンピース最新弾データが取得元に未反映のため、ワンピースマスターのみ更新をスキップします（既存データは保持）: ' +
       missingRecentPacks.map(([id, title]) => `${title} (${id})`).join(', '));
+    return;
   }
 
   const results = [];
