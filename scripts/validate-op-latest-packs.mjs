@@ -1,0 +1,61 @@
+import { readFile } from 'node:fs/promises';
+
+const data = JSON.parse(await readFile('data/op.json', 'utf8'));
+if (!Array.isArray(data.cards)) throw new Error('One Piece card master is missing cards[]');
+
+const specs = [
+  { prefix: 'OP18', packId: '550118', count: 119 },
+  { prefix: 'EB05', packId: '550205', count: 61 }
+];
+const selected = [];
+for (const spec of specs) {
+  const rows = data.cards.filter(card => String(card[5]) === spec.packId);
+  if (rows.length !== spec.count) {
+    throw new Error(spec.prefix + ' base card count mismatch: ' + rows.length + '/' + spec.count);
+  }
+  const ids = new Set();
+  for (const row of rows) {
+    if (row.length !== 7 || !String(row[0]).startsWith(spec.prefix + '-') || row[4] !== 0) {
+      throw new Error(spec.prefix + ' row schema/identity mismatch: ' + JSON.stringify(row));
+    }
+    if (ids.has(row[0])) throw new Error(spec.prefix + ' duplicate card number: ' + row[0]);
+    ids.add(row[0]);
+    const expectedUrl = 'https://www.onepiece-cardgame.com/images/cardlist/card/' + row[0] + '.png?261124=';
+    if (row[3] !== expectedUrl) throw new Error(spec.prefix + ' image URL mismatch: ' + row[0]);
+    selected.push(row);
+  }
+  for (let n = 1; n <= spec.count; n++) {
+    const number = spec.prefix + '-' + String(n).padStart(3, '0');
+    if (!ids.has(number)) throw new Error(spec.prefix + ' missing base card: ' + number);
+  }
+  console.log('PASS ' + spec.prefix + ' identities and metadata: ' + rows.length);
+}
+
+let cursor = 0;
+let passed = 0;
+const failures = [];
+async function worker() {
+  while (cursor < selected.length) {
+    const row = selected[cursor++];
+    try {
+      const response = await fetch(row[3], {
+        headers: { 'User-Agent': 'Mozilla/5.0 TCG-Collection-Note image-check', 'Referer': 'https://www.onepiece-cardgame.com/' },
+        signal: AbortSignal.timeout(15000)
+      });
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      const contentType = response.headers.get('content-type') || '';
+      if (!response.ok || !contentType.toLowerCase().startsWith('image/') || bytes.length < 1000) {
+        throw new Error('HTTP ' + response.status + ', ' + contentType + ', ' + bytes.length + ' bytes');
+      }
+      passed++;
+    } catch (error) {
+      failures.push({ card: row[0], name: row[1], error: String(error.message || error) });
+    }
+  }
+}
+await Promise.all(Array.from({ length: 8 }, () => worker()));
+console.log('PASS official OP18/EB05 base image endpoints: ' + passed + '/' + selected.length);
+if (failures.length) {
+  for (const failure of failures.slice(0, 20)) console.error('FAIL', JSON.stringify(failure));
+  throw new Error(failures.length + ' official One Piece image endpoints failed');
+}
