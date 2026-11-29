@@ -139,10 +139,8 @@ async function main() {
   }
   // OP-18 alternate-art/special variants listed with the set checklist.
   // Variant-specific images remain blank until exact image assets are verified.
-  const op18Variants = [["OP18-065","軍子宮","SuperRare"],["OP18-031","ニコ・ロビン","SecretRare"],["OP18-119","シャムロック聖","SecretRare"],["OP17-119","ロキ","SecretRare"],["OP18-060","軍子宮","Leader"]];
-  for (const [number, name, rarity] of op18Variants) {
-    unique.set(number + '|op18-variant', [number, name, rarity, '', 1, '550118', 'ブースターパック 神の支配【OP-18】']);
-  }
+  // OP-18 special parallels are merged from the directly verified official image map below.
+  // Do not create placeholder rows here; the map supplies exact p1/p2 and OP17-119 p2/p3 image IDs.
   // OP-17 alternate arts, SPs and Treasure Rare listed with this product.
   // Keep variant image URLs empty until the exact version asset is confirmed.
   const op17Variants = [["EB04-007","ロロノア・ゾロ","Special"],["EB04-061","モンキー・Ｄ・ルフィ","SecretRare"],["OP12-056","モンキー・Ｄ・ガープ","Special"],["OP13-028","シャンクス","Special"],["OP14-108","シルバーズ・レイリー","Special"],["OP16-098","ヤマト","Special"],["OP17-033","ラッキー・ルウ","TreasureRare"],["P-084","バギー","Special"],["P-107","ゴール・Ｄ・ロジャー","Special"],["ST27-005","マーシャル・Ｄ・ティーチ","Special"],["ST31-004","モンキー・Ｄ・ルフィ","Special"],["ST32-002","光月おでん","Special"],["OP17-118","ロックス・Ｄ・ジーベック","SecretRare"],["OP17-022","シャンクス","SuperRare"],["OP17-079","モンキー・Ｄ・ルフィ","Leader"],["OP17-005","エドワード・ニューゲート","SuperRare"],["OP17-112","シャーロット・リンリン","SuperRare"],["OP17-062","カイドウ","SuperRare","パラレルA"],["OP17-062","カイドウ","SuperRare","パラレルB"]];
@@ -161,6 +159,7 @@ async function main() {
   const mappedPackTitles = new Set([
     'ブースターパック 決戦の刻【OP-16】',
     'ブースターパック 世界最強の戦士【OP-17】',
+    'ブースターパック 神の支配【OP-18】',
     'エクストラブースター ONE PIECE Heroines Edition vol.2【EB-05】'
   ]);
   for (const [key, card] of unique) {
