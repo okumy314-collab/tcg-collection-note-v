@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const OWNER = 'Kuroro1990';
 const REPO = 'OPTCG';
@@ -155,43 +155,57 @@ async function main() {
   // EB-05 reprint leaders, SPs and special parallels listed with the product.
   const eb05Variants = [["EB03-001","ネフェルタリ・ビビ","Leader"],["EB05-006","ミス・バッキンガム・ステューシー","Special"],["EB05-016","ニコ・ロビン","Special"],["EB05-031","ヴィンスモーク・レイジュ","Special"],["OP01-016","ナミ","Special"],["OP11-022","しらほし","Leader"],["OP11-041","ナミ","Leader"],["OP13-100","ジュエリー・ボニー","Leader"],["OP14-033","ペローナ","Special"],["OP14-041","ボア・ハンコック","Leader"],["OP15-039","レベッカ","Leader"],["OP17-081","ゲルズ","Special"],["OP17-109","シャーロット・プリン","Special"],["ST17-004","ボア・ハンコック","Special"],["EB05-055","ナミ","SuperRare"],["EB05-010","ニコ・ロビン","Leader"],["EB05-014","しらほし","SuperRare"]];
   for (const [number, name, rarity] of eb05Variants) unique.set(number + '|eb05-variant-' + unique.size, [number, name, rarity, '', 1, '550205', 'エクストラブースター ONE PIECE Heroines Edition vol.2【EB-05】']);
-  // Verify official Bandai image assets for the newer supplemental base-card rows.
-  // Never attach a guessed URL: only keep it when the official server confirms an image response.
-  const imageCandidates = [...unique.values()].filter(card =>
-    !card[3] && !card[4] &&
-    ['550116', '550117', '550205'].includes(String(card[5])) &&
-    /^(OP16|OP17|EB05)-\\d{3}$/.test(String(card[0]))
-  );
-  let imageCursor = 0;
-  let verifiedOfficialImages = 0;
-  async function verifyImageWorker() {
-    while (imageCursor < imageCandidates.length) {
-      const card = imageCandidates[imageCursor++];
-      const url = `https://www.onepiece-cardgame.com/images/cardlist/card/${card[0]}.png`;
-      try {
-        let response = await fetch(url, {
-          method: 'HEAD',
-          headers: { 'User-Agent': 'tcg-collection-note-image-audit' },
-          signal: AbortSignal.timeout(8000)
-        });
-        if (response.status === 405 || response.status === 403) {
-          response = await fetch(url, {
-            headers: { 'Range': 'bytes=0-0', 'User-Agent': 'tcg-collection-note-image-audit' },
-            signal: AbortSignal.timeout(8000)
-          });
-        }
-        const contentType = String(response.headers.get('content-type') || '').toLowerCase();
-        if ((response.ok || response.status === 206) && contentType.startsWith('image/')) {
-          card[3] = url;
-          verifiedOfficialImages++;
-        }
-      } catch {
-        // Keep the image field blank when the official asset cannot be verified.
-      }
-    }
+  // Merge exact Japanese official-card-list image identifiers for OP-16 and OP-17.
+  // The locator map is attributed to Koala Kollect (CC BY 4.0); image files remain Bandai property.
+  const officialImageMap = JSON.parse(await readFile('data/op-image-map.json', 'utf8'));
+  const mappedPackTitles = new Set([
+    'ブースターパック 決戦の刻【OP-16】',
+    'ブースターパック 世界最強の戦士【OP-17】'
+  ]);
+  for (const [key, card] of unique) {
+    if (card[4] && mappedPackTitles.has(card[6])) unique.delete(key);
   }
-  await Promise.all(Array.from({ length: 8 }, () => verifyImageWorker()));
-  console.log(`Official image URLs verified: ${verifiedOfficialImages}/${imageCandidates.length}`);
+  const baseByNumber = new Map();
+  for (const card of unique.values()) {
+    if (!card[4] && !baseByNumber.has(card[0])) baseByNumber.set(card[0], card);
+  }
+  let mappedBaseImages = 0;
+  let mappedParallelImages = 0;
+  const missingImageBases = [];
+  for (const entry of officialImageMap.cards || []) {
+    const match = String(entry.imageId).match(/^(.+?)(_p(\\d+))?$/);
+    if (!match) continue;
+    const cardNumber = match[1];
+    const parallelNumber = match[3] ? Number(match[3]) : 0;
+    const imageUrl = `https://www.onepiece-cardgame.com/images/cardlist/card/${entry.imageId}.png?261124=`;
+    if (!parallelNumber) {
+      const base = [...unique.values()].find(card =>
+        card[0] === cardNumber && card[5] === entry.packId &&
+        card[6] === entry.packName && !card[4]
+      );
+      if (base) {
+        base[3] = imageUrl;
+        mappedBaseImages++;
+      } else {
+        missingImageBases.push(entry.imageId);
+      }
+      continue;
+    }
+    const base = baseByNumber.get(cardNumber);
+    if (!base) {
+      missingImageBases.push(entry.imageId);
+      continue;
+    }
+    unique.set(`${entry.packId}|${entry.imageId}`, [
+      cardNumber, base[1], base[2], imageUrl, 1,
+      entry.packId, entry.packName, `パラレル p${parallelNumber}`
+    ]);
+    mappedParallelImages++;
+  }
+  if (missingImageBases.length) {
+    console.warn('公式画像IDに対応する基本カードが見つかりません:', missingImageBases.slice(0, 20).join(', '));
+  }
+  console.log(`Official locator images merged: base ${mappedBaseImages}, parallel ${mappedParallelImages}`);
 
   const cards = [...unique.values()];
 
