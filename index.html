@@ -531,7 +531,7 @@ fetch('data/poke.json').then(r=>{if(!r.ok)throw Error('data/poke.json '+r.status
 const cimg=x=>x.img||(x.s&&x.s.id==='M7'?'':(x.s&&x.s.r?`https://assets.tcgdex.net/ja/${x.s.r}/${x.s.id}/${x.l}/low.webp`:''));
 let OPI=[],OPR=[],OPSEARCH=0,OP_READY=false,OP_ERROR=false;
 fetch('data/op.json').then(r=>{if(!r.ok)throw Error('data/op.json '+r.status);return r.json()}).then(j=>{
- if(j&&Array.isArray(j.cards))OPI=j.cards.map(a=>({no:String(a[0]||''),n:String(a[1]||''),rarity:String(a[2]||''),img:String(a[3]||''),parallel:Number(a[4]||0),packId:String(a[5]||''),packName:String(a[6]||'')}));
+ if(j&&Array.isArray(j.cards))OPI=j.cards.map(a=>({no:String(a[0]||''),n:String(a[1]||''),rarity:String(a[2]||''),img:String(a[3]||''),parallel:Number(a[4]||0),packId:String(a[5]||''),packName:String(a[6]||''),variantLabel:String(a[7]||'')}));
  OP_READY=true;
 }).catch(()=>{OP_ERROR=true;OP_READY=true});
 const opSeries=no=>{const m=String(no||'').match(/^(OP|EB|PRB|ST|P)(?:-)?(\d{1,2})/i);return m?(m[1].toUpperCase()==='P'?'プロモ':m[1].toUpperCase()==='ST'?'スタートデッキ':m[1].toUpperCase()+'-'+m[2].padStart(2,'0')):''};
@@ -550,7 +550,7 @@ function candOP(){
  if(OP_ERROR)b.innerHTML+='<div style="font-size:11px;color:var(--mu);margin-top:6px">保存済みデータを読み込めません。データ更新後に再試行してください。</div>';
 }
 const opRarity=v=>({'SuperRare':'SR','Super Rare':'SR','SR':'SR','Common':'C','Uncommon':'UC','Rare':'R','Leader':'L','SecretRare':'SEC','Secret Rare':'SEC','Special':'SP','Parallel':'P'}[String(v||'')]||String(v||''));
-function renderOPR(rows){return `<div class="card" style="padding:4px;margin:8px 0 0;max-height:300px;overflow:auto">${rows.map((x,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid var(--bd);cursor:pointer" onclick="pickOP(${i})">${x.img?`<img class="th" style="width:48px;height:66px;object-fit:contain" src="${x.img}" onerror="this.style.display='none'" loading="lazy">`:'<div class="th" style="width:48px;height:66px;display:grid;place-items:center;font-size:9px;background:var(--sf2)">画像未登録</div>'}<div style="min-width:0"><div style="font-weight:700;font-size:13px">${x.n}${x.parallel?' ・ パラレル':''}</div><div style="font-size:11px;color:var(--mu)">${x.no} ・ ${opRarity(x.rarity)}${x.packName?' ・ '+x.packName:''}</div></div></div>`).join('')}</div>`}
+const opVariantLabel=x=>x.variantLabel||((x.rarity==='Special')?'SP仕様':(x.rarity==='TreasureRare')?'トレジャーレア':x.parallel?'パラレル':'');function renderOPR(rows){return `<div class="card" style="padding:4px;margin:8px 0 0;max-height:300px;overflow:auto">${rows.map((x,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid var(--bd);cursor:pointer" onclick="pickOP(${i})">${x.img?`<img class="th" style="width:48px;height:66px;object-fit:contain" src="${x.img}" onerror="this.style.display='none'" loading="lazy">`:'<div class="th" style="width:48px;height:66px;display:grid;place-items:center;font-size:9px;background:var(--sf2)">画像未登録</div>'}<div style="min-width:0"><div style="font-weight:700;font-size:13px">${x.n}${opVariantLabel(x)?' ・ '+opVariantLabel(x):''}</div><div style="font-size:11px;color:var(--mu)">${x.no} ・ ${opRarity(x.rarity)}${x.packName?' ・ '+x.packName:''}</div></div></div>`).join('')}</div>`}
 function renderSearchCardPreview(d){
  const el=$('#cardSearchPreview');if(!el)return;
  const image=String(d.img||d.imageUrl||'');
@@ -577,7 +577,7 @@ function selectedPricePanel(extra=''){
 }
 function pickOP(i){
  const x=OPR[i];if(!x)return;
- const b=$('#cd');$('#fn').value=x.n;$('#fo').value=x.no;F.r=opRarity(x.rarity)+(x.parallel?'（パラレル）':'');F.img=x.img||'';
+ const b=$('#cd');$('#fn').value=x.n;$('#fo').value=x.no;F.r=opRarity(x.rarity)+(opVariantLabel(x)?'（'+opVariantLabel(x)+'）':'');F.img=x.img||'';
  const ss=$('#fs');
  // Preserve the exact Japanese pack title from the master data, including newer sets
  // that are not yet listed in the app's manually maintained dropdown.
@@ -589,7 +589,7 @@ function pickOP(i){
  const rr=$('#rr');if(rr){rr.querySelectorAll('[data-ygo-dynamic="1"]').forEach(el=>el.remove());rr.querySelectorAll('.chip').forEach(el=>el.classList.remove('on'));const selectedRarity=F.r;let found=false;rr.querySelectorAll('.chip').forEach(el=>{if(el.textContent.trim()===selectedRarity){el.classList.add('on');found=true}});if(!found){const chip=document.createElement('button');chip.className='chip on';chip.textContent=selectedRarity;chip.dataset.ygoDynamic='1';chip.onclick=()=>{F.r=chip.textContent;rr.querySelectorAll('.chip').forEach(el=>el.classList.toggle('on',el===chip))};rr.appendChild(chip)}}
  const p=$('#pv');if(p&&F.img){p.src=F.img;p.style.display='block'}
  syncRegistrationRarity(F.r);
- F.cardMeta={game:'op',name:x.n,cardNo:x.no,rarity:F.r,packName:x.packName||'',parallel:!!x.parallel};renderSearchCardPreview({...x,n:x.n,cardNo:x.no,rarity:F.r,packName:x.packName||''});b.innerHTML=selectedPricePanel(x.parallel?'パラレル':'');
+ F.cardMeta={game:'op',name:x.n,cardNo:x.no,rarity:F.r,packName:x.packName||'',parallel:!!x.parallel};renderSearchCardPreview({...x,n:x.n,cardNo:x.no,rarity:F.r,packName:x.packName||''});b.innerHTML=selectedPricePanel(opVariantLabel(x));
 }
 function cand(){
  const b=$('#cd');if(!b)return;
