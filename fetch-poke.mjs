@@ -70,7 +70,7 @@ if (m7BaseSet) {
   m7BaseSet.c = [...mergedM7.values()].sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, { numeric: true }));
   m7BaseSet.dataStatus = '79_verified_card_names_and_rarities_imported_image_verification_pending';
   m7BaseSet.cardListSource = 'https://samuraiswordtokyojp.com/pages/m7-card-list';
-  console.log('M7 verified checklist merged:', m7Set.c.length);
+  console.log('M7 verified checklist merged:', m7BaseSet.c.length);
 }
 const m7SecretCards = [["079","マダツボミ","AR"],["080","キュウコン","AR"],["081","カメックス","AR"],["082","ブイゼル","AR"],["083","ヤレユータン","AR"],["084","ブリムオン","AR"],["085","リオル","AR"],["086","ルチャブル","AR"],["087","タイレーツ","AR"],["088","キラーメ","AR"],["089","ペルシアン","AR"],["090","レジギガス","AR"],["091","ジュカインex","SR"],["092","フローゼルex","SR"],["093","メガアブソルZex","SR"],["094","シンボラーex","SR"],["095","メガキラフロルex","SR"],["096","メガルカリオZex","SR"],["097","トゲデマルex","SR"],["098","メガガブリアスZex","SR"],["099","ポケギア3.0","SR"],["100","きずなのタスキ","SR"],["101","コルニの本気","SR"],["102","マキシの熱血","SR"],["103","レポーター","SR"],["104","ファイトアリーナ","SR"],["105","超エネルギー","SR"],["106","悪エネルギー","SR"],["107","鋼エネルギー","SR"],["108","メガアブソルZex","SAR"],["109","シンボラーex","SAR"],["110","メガルカリオZex","SAR"],["111","メガガブリアスZex","SAR"],["112","コルニの本気","SAR"],["114","メガルカリオZex","MUR"]];
 const m7Set = sets.find(s => s.id === 'M7');
