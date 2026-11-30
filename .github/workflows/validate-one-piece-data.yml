@@ -195,6 +195,9 @@ jobs:
           console.log('ポケモンデータ検証成功:', data.sets.length, 'シリーズ、', setsWithCards, 'シリーズにカード収録、', totalCards, '件');
           NODE
 
+      - name: Validate M7 exact image coverage and hidden unverified artwork
+        run: node scripts/validate-m7-image-coverage.mjs
+
       - name: Validate Pokemon rarity normalization
         run: node scripts/validate-pokemon-rarity.mjs
 
