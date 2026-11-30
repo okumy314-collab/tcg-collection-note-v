@@ -8,13 +8,13 @@ const expectedImages = {
   '079': { name: 'マダツボミ', url: 'https://img.charpullscdn.com/cards/pokemon-m7_ja-79/large.png.webp' },
   '080': { name: 'キュウコン', url: 'https://img.charpullscdn.com/cards/pokemon-m7_ja-80/large.png.webp' },
   '081': { name: 'カメックス', url: 'https://pokeca.jp/wp-content/uploads/pokeca/cards/yuyu/m7-081.webp' },
-  '114': { name: 'メガルカリオZex', url: 'https://pokeca.jp/wp-content/uploads/pokeca/cards/yuyu/m7-114.webp' },
-  '093': { name: 'メガアブソルZex', url: 'https://pokeca.jp/wp-content/uploads/pokeca/cards/yuyu/m7-093.webp' },
-  '096': { name: 'メガルカリオZex', url: 'https://pokeca.jp/wp-content/uploads/pokeca/cards/yuyu/m7-096.webp' }
+  '114': { name: 'メガルカリオZex', rarity: 'MUR', url: 'https://pokeca.jp/wp-content/uploads/pokeca/cards/yuyu/m7-114.webp' },
+  '093': { name: 'メガアブソルZex', rarity: 'SR', url: 'https://pokeca.jp/wp-content/uploads/pokeca/cards/yuyu/m7-093.webp' },
+  '096': { name: 'メガルカリオZex', rarity: 'SR', url: 'https://pokeca.jp/wp-content/uploads/pokeca/cards/yuyu/m7-096.webp' }
 };
 for (const [number, expected] of Object.entries(expectedImages)) {
   const row = set.c.find(card => String(card[0]) === number);
-  if (!row || row[1] !== expected.name || row[2] !== expected.url || row[3] !== 'AR') {
+  if (!row || row[1] !== expected.name || row[2] !== expected.url || row[3] !== (expected.rarity || 'AR')) {
     throw new Error('M7 verified image mapping mismatch: ' + number);
   }
 }
