@@ -195,6 +195,9 @@ jobs:
           console.log('ポケモンデータ検証成功:', data.sets.length, 'シリーズ、', setsWithCards, 'シリーズにカード収録、', totalCards, '件');
           NODE
 
+      - name: Validate recent starter deck and trainer box card identities
+        run: node scripts/validate-recent-deck-lists.mjs
+
       - name: Validate M7 exact image coverage and hidden unverified artwork
         run: node scripts/validate-m7-image-coverage.mjs
 
