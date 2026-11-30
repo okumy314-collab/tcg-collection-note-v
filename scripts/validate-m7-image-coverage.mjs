@@ -5,13 +5,13 @@ const set = data.sets.find(item => item.id === 'M7');
 if (!set) throw new Error('M7 ハドウシーカーがありません');
 if (set.c.length !== 114) throw new Error('M7カード数が114件ではありません: ' + set.c.length);
 const expectedImages = {
-  '079': 'https://img.charpullscdn.com/cards/pokemon-m7_ja-79/large.png.webp',
-  '080': 'https://img.charpullscdn.com/cards/pokemon-m7_ja-80/large.png.webp',
-  '081': 'https://pokeca.jp/wp-content/uploads/pokeca/cards/yuyu/m7-081.webp'
+  '079': { name: 'マダツボミ', url: 'https://img.charpullscdn.com/cards/pokemon-m7_ja-79/large.png.webp' },
+  '080': { name: 'キュウコン', url: 'https://img.charpullscdn.com/cards/pokemon-m7_ja-80/large.png.webp' },
+  '081': { name: 'カメックス', url: 'https://pokeca.jp/wp-content/uploads/pokeca/cards/yuyu/m7-081.webp' }
 };
-for (const [number, url] of Object.entries(expectedImages)) {
+for (const [number, expected] of Object.entries(expectedImages)) {
   const row = set.c.find(card => String(card[0]) === number);
-  if (!row || row[1] !== (number === '079' ? 'マダツボミ' : 'キュウコン') || row[2] !== url || row[3] !== 'AR') {
+  if (!row || row[1] !== expected.name || row[2] !== expected.url || row[3] !== 'AR') {
     throw new Error('M7 verified image mapping mismatch: ' + number);
   }
 }
