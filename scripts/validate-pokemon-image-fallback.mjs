@@ -12,7 +12,9 @@ const pending = [];
 const checks = [];
 for (const id of targetIds) {
   const set = data.sets.find(item => item.id === id);
-  if (!set.c?.length) {
+  if (!set.c?.length || set.dataStatus === 'verified_card_identities_image_sources_pending') {
+    // These recent products have verified identities but no reviewed image sources yet.
+    // Keep them visible in the pending report; do not invent TCGdex fallback URLs for deck-only products.
     pending.push(id);
     continue;
   }
