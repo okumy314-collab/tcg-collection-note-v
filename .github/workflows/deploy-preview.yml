@@ -3,10 +3,14 @@ name: deploy-preview
 on:
   push:
     branches:
-      - feature/japanese-one-piece-card-data
+      - rebuild-card-pipeline-2026-11-03
     paths:
       - "index.html"
       - "data/**"
+      - "image-tests/**"
+      - "scripts/**"
+      - "fetch-poke.mjs"
+      - "README.md"
       - ".github/workflows/deploy-preview.yml"
   workflow_dispatch:
 
@@ -35,7 +39,7 @@ jobs:
       - name: Checkout latest development branch
         uses: actions/checkout@v4
         with:
-          ref: feature/japanese-one-piece-card-data
+          ref: rebuild-card-pipeline-2026-11-03
           path: preview-source
 
       - name: Add isolated preview under /preview/
@@ -50,8 +54,11 @@ jobs:
       - name: Upload combined site with preserved root
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: site-root
 
       - name: Deploy preview
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}

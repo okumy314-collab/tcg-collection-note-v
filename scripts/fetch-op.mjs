@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const OWNER = 'Kuroro1990';
 const REPO = 'OPTCG';
@@ -7,9 +7,9 @@ const API = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?r
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
 
 async function getJson(url) {
-  const response = await fetch(url, {
-    headers: { 'User-Agent': 'tcg-collection-note-data-updater' }
-  });
+  const headers = { 'User-Agent': 'tcg-collection-note-data-updater' };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const response = await fetch(url, { headers });
   if (!response.ok) throw new Error(`取得失敗 HTTP ${response.status}: ${url}`);
   return response.json();
 }
@@ -74,10 +74,26 @@ async function main() {
     results.push(...batch.flat());
   }
 
+  // A full card number (including _p1/_p2) is the canonical identity.
+  // Never silently keep two different images for the same number.
   const unique = new Map();
   for (const card of results) {
-    const key = [card[0], card[3]].join('|');
-    if (!unique.has(key)) unique.set(key, card);
+    const key = String(card[0]).trim().toUpperCase();
+    const previous = unique.get(key);
+    if (previous && JSON.stringify(previous) !== JSON.stringify(card)) {
+      throw new Error(`カード番号が重複し、内容が一致しません: ${key}`);
+    }
+    if (!previous) unique.set(key, card);
+  }
+  // Keep newly released Japanese booster/extra-booster cards available even when
+  // the upstream mirror has not published the corresponding pack JSON yet.
+  const latest = JSON.parse(await readFile('data/op-latest.json', 'utf8'));
+  if (!Array.isArray(latest.cards)) throw new Error('最新弾の追加データ形式が不正です');
+  for (const card of latest.cards) {
+    if (!Array.isArray(card) || card.length !== 7 || !card[0] || !card[1] || !card[2] || !card[3]) {
+      throw new Error('最新弾のカード行が不正です: ' + JSON.stringify(card));
+    }
+    unique.set(String(card[0]).trim().toUpperCase(), card);
   }
   const cards = [...unique.values()];
 
@@ -92,7 +108,7 @@ async function main() {
 
   await mkdir('data', { recursive: true });
   await writeFile('data/op.json', JSON.stringify({ cards }), 'utf8');
-  console.log(`保存完了: ${cards.length}件（${paths.length}パックファイル）`);
+  console.log(`保存完了: ${cards.length}件（${paths.length}パックファイル + 最新弾${latest.cards.length}件）`);
 }
 
 main().catch(error => {
